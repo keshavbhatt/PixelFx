@@ -56,6 +56,8 @@ jobs:
 
   windows:
     name: Windows (MSVC, vcpkg)
+    permissions:
+      contents: write # the CI draft release
     runs-on: windows-2022
     env:
       VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
@@ -120,15 +122,16 @@ jobs:
       - name: Package (MSIX)
         shell: pwsh
         run: scripts/ci/package-windows.ps1 -Build build -Out dist
-      # One day is the shortest retention: fetch it with the studio's fetch_artifact.py, which
-      # deletes it once downloaded. Allowed to fail: a spent monthly storage allowance must not
-      # turn CI red.
-      - uses: actions/upload-artifact@v4
+      # The packages go to this branch's draft release (scripts/ci/ci-draft.sh), which only people
+      # with write access see; release files do not use the Actions artifact storage allowance.
+      # Allowed to fail: keeping a copy must not turn CI red.
+      - name: Keep the packages in the CI draft release
+        if: github.event_name != 'pull_request'
         continue-on-error: true
-        with:
-          name: pixelfx-windows-msix
-          path: dist/
-          retention-days: 1
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci/ci-draft.sh windows dist
 
   macos:
     name: macOS (Clang, vcpkg)
