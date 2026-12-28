@@ -17,8 +17,10 @@
 #include <QTest>
 #include <QUrlQuery>
 
+#include <array>
 #include <csignal>
 #include <cstdlib>
+#include <thread>
 
 using namespace Qt::StringLiterals;
 namespace crash = pixelfx::core::crash;
@@ -132,6 +134,26 @@ private Q_SLOTS:
 #endif
     }
 
+    void aStackOverflowOnAWorkerLeavesItsFile()
+    {
+#ifdef Q_OS_WIN
+        QSKIP("Faults are caught by the exception filter on Windows; this child overflows a POSIX stack.");
+#else
+        QTemporaryDir dir;
+        QProcess child;
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.insert(u"PIXELFX_TEST_CRASH_INTO"_s, dir.path());
+        env.insert(u"PIXELFX_TEST_OVERFLOW"_s, u"1"_s);
+        child.setProcessEnvironment(env);
+        child.start(QCoreApplication::applicationFilePath(), {});
+        QVERIFY(child.waitForFinished(20000));
+        QCOMPARE(child.exitStatus(), QProcess::CrashExit);
+        const std::optional<crash::Report> found = crash::takeLastCrash(dir.path());
+        QVERIFY(found.has_value());
+        QVERIFY(!found->stack.isEmpty());
+#endif
+    }
+
     void theSheetSendsWhatIsTicked()
     {
         const pixelfx::ui::ReportBugSheet plain(std::nullopt);
@@ -165,6 +187,18 @@ private Q_SLOTS:
     }
 };
 
+namespace {
+
+// Calls itself until the stack ends; what it returns keeps the compiler from making it a loop.
+int overflow(int depth)
+{
+    std::array<volatile char, 1024> frame{};
+    frame[0] = static_cast<char>(depth);
+    return depth == 0 ? 0 : overflow(depth + 1) + frame[0];
+}
+
+} // namespace
+
 int main(int argc, char** argv)
 {
     // The child of aRealCrashLeavesItsFile: install the handlers, then crash.
@@ -172,6 +206,12 @@ int main(int argc, char** argv)
         const QCoreApplication app(argc, argv);
         crash::install(QString::fromLocal8Bit(folder));
         crash::setCurrentPhoto(u"fotó 1.jpg"_s);
+        if (std::getenv("PIXELFX_TEST_OVERFLOW") != nullptr) {
+            std::thread([] {
+                crash::coverThisThread();
+                overflow(1);
+            }).join();
+        }
         std::raise(SIGSEGV);
         return 0;
     }

@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <exception>
+#include <vector>
 
 #ifdef Q_OS_WIN
 #define NOMINMAX // windows.h's min and max macros would break std::min
@@ -161,9 +162,44 @@ extern "C" void onSignal(int signal)
     std::raise(signal);
 }
 
+// A stack for the handlers on the thread that makes it, for as long as the thread runs: a stack
+// overflow leaves no room on its own.
+class HandlerStack
+{
+public:
+    HandlerStack()
+    {
+        stack_t stack{};
+        stack.ss_sp = m_bytes.data();
+        stack.ss_size = m_bytes.size();
+        sigaltstack(&stack, nullptr);
+    }
+    ~HandlerStack()
+    {
+        stack_t off{};
+        off.ss_flags = SS_DISABLE;
+        sigaltstack(&off, nullptr);
+    }
+    HandlerStack(const HandlerStack&) = delete;
+    HandlerStack& operator=(const HandlerStack&) = delete;
+    HandlerStack(HandlerStack&&) = delete;
+    HandlerStack& operator=(HandlerStack&&) = delete;
+
+private:
+    std::vector<char> m_bytes = std::vector<char>(std::size_t{64} * 1024);
+};
+
 #endif
 
 } // namespace
+
+void coverThisThread()
+{
+#ifndef Q_OS_WIN
+    static thread_local const HandlerStack kStack;
+    static_cast<void>(kStack); // made on the thread's first call
+#endif
+}
 
 void install(const QString& folder)
 {
@@ -183,12 +219,7 @@ void install(const QString& folder)
     std::array<void*, 4> warm{};
     backtrace(warm.data(), static_cast<int>(warm.size())); // loads what it needs now, not mid-crash
 #endif
-    // A stack of its own, so a stack overflow can still be written down.
-    static std::array<char, std::size_t{64} * 1024> altStack{};
-    stack_t stack{};
-    stack.ss_sp = altStack.data();
-    stack.ss_size = altStack.size();
-    sigaltstack(&stack, nullptr);
+    coverThisThread();
     struct sigaction action{};
     action.sa_handler = onSignal;
     action.sa_flags = static_cast<int>(SA_ONSTACK | SA_RESETHAND);

@@ -1,5 +1,6 @@
 #include "services/batch_runner.h"
 
+#include "core/crash_handler.h"
 #include "core/presets.h"
 #include "core/sidecar_store.h"
 #include "services/exporter.h"
@@ -69,6 +70,7 @@ QByteArray spotOf(const QString& source, const std::vector<std::uint8_t>& origin
 CompressOutcome compressOne(const QString& source, const core::CompressJob& job, const QSet<QString>& ours,
                             core::NameFacts facts, core::NameClaims* claims)
 {
+    core::crash::coverThisThread();
     CompressOutcome o;
     QFile in(source);
     if (!in.open(QIODevice::ReadOnly)) {

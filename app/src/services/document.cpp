@@ -1,5 +1,6 @@
 #include "services/document.h"
 
+#include "core/crash_handler.h"
 #include "core/crop_geometry.h"
 #include "core/photo_details.h"
 #include "services/logging.h"
@@ -172,6 +173,7 @@ bool Document::isBusy() const
 Document::Result Document::openOnWorker(Result result,
                                         int previewLongEdge) // NOLINT(performance-unnecessary-value-param)
 {
+    core::crash::coverThisThread();
     const std::string path = QFileInfo(result.info.path).absoluteFilePath().toStdString();
     const auto probed = pfx::probe(path);
     if (!probed && !result.previewOnly) {

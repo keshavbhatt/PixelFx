@@ -14,6 +14,10 @@ namespace pixelfx::core::crash {
 
 /// Installs the handlers. `folder` is made when missing.
 void install(const QString& folder);
+/// Lets a stack overflow on the calling thread be written down too: the handlers need a stack of
+/// their own on each thread, and install() gives one to its caller only. For the start of work
+/// that reads, renders or writes a photo on a worker thread; costs nothing when called again.
+void coverThisThread();
 /// The photo on show, its file name only, for the notice on the next start; empty for none.
 void setCurrentPhoto(const QString& name);
 

@@ -1,5 +1,6 @@
 #include "services/render_scheduler.h"
 
+#include "core/crash_handler.h"
 #include "core/looks.h"
 #include "services/qt_image_bridge.h"
 
@@ -36,6 +37,7 @@ struct Job
 Job renderJob(const std::shared_ptr<const pfx::Image>& source,
               Job job) // NOLINT(performance-unnecessary-value-param)
 {
+    core::crash::coverThisThread();
     pfx::RenderOptions options;
     options.lens = &job.lens;
     if (job.draft && !job.draftSource) {

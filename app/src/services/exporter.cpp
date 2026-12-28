@@ -1,5 +1,6 @@
 #include "services/exporter.h"
 
+#include "core/crash_handler.h"
 #include "core/looks.h"
 #include "core/watermark.h"
 #include "services/logging.h"
@@ -156,6 +157,7 @@ PreparedExport prepareExport(const QString& source,
                              const std::function<pfx::Settings(const pfx::Image&)>& settingsFor,
                              const core::ExportOptions& options, const pfx::LoadOptions& load)
 {
+    core::crash::coverThisThread();
     PreparedExport out;
     auto loaded = pfx::load(QFileInfo(source).absoluteFilePath().toStdString(), load);
     if (!loaded) {
