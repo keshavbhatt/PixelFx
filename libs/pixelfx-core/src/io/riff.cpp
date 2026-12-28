@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // WebP's RIFF container: which kind of image it holds, and its metadata chunks cleaned without
-// touching the image data (ADR-010).
+// touching the image data.
 #include "io/compress_internal.h"
 
 #include <algorithm>

@@ -40,7 +40,7 @@ class PresetsPanel;
 class ProGate;
 class WelcomePage;
 
-/// The main window (DESIGN section 2). M2: the header bar, the welcome page, and the canvas
+/// The main window: the header bar, the welcome page, and the canvas
 /// showing one opened photo. It owns the open Document; it holds no image logic itself.
 class MainWindow : public QMainWindow
 {
@@ -51,7 +51,7 @@ public:
     explicit MainWindow(core::Settings& settings, QWidget* parent = nullptr);
     ~MainWindow() override;
 
-    /// Opens the first supported file of `files` (the filmstrip for many arrives with M3).
+    /// Opens the first supported file of `files`.
     void openFiles(const QStringList& files);
     void chooseFiles();
     /// Switches to photo `index` of the filmstrip.

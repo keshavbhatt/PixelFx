@@ -859,8 +859,7 @@ void MainWindow::setupActions()
     quitAction->setObjectName(u"quit"_s);
     quitAction->setShortcut(QKeySequence(u"Ctrl+Q"_s));
     connect(quitAction, &QAction::triggered, this, &MainWindow::close);
-    // F11 explicitly: under the KDE platform theme QKeySequence::FullScreen is Ctrl+Shift+F
-    // (rewrite kit, rules learned).
+    // F11 explicitly: under the KDE platform theme QKeySequence::FullScreen is Ctrl+Shift+F.
     auto* fullScreen = new QAction(tr("Full screen"), this);
     fullScreen->setObjectName(u"fullScreen"_s);
     fullScreen->setShortcut(QKeySequence(Qt::Key_F11));
@@ -1496,7 +1495,7 @@ void MainWindow::connectPresetActions()
         QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(e.path).absolutePath()));
     });
     connect(m_presets, &PresetsPanel::deleteRequested, this, [this](const core::PresetEntry& e) {
-        // Deleting a preset file is the one thing here undo cannot bring back: ask (DESIGN 5).
+        // Deleting a preset file is the one thing here undo cannot bring back: ask.
         const auto answer = QMessageBox::question(this, tr("Delete preset"),
                                                   tr("Delete %1? This cannot be undone.").arg(e.name));
         if (answer == QMessageBox::Yes && m_library.remove(e.path)) {
@@ -2497,7 +2496,7 @@ void MainWindow::showFailed(const QString& path, const QString& message)
 
 int MainWindow::previewLongEdge() const
 {
-    // At least the screen's long edge in device pixels, so the fit view is sharp; M3 renders the
+    // At least the screen's long edge in device pixels, so the fit view is sharp; the canvas renders the
     // visible region at full resolution when zoomed in.
     constexpr int kMinimum = 2048;
     const QScreen* s = screen();

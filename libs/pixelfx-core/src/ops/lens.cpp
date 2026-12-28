@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Lens corrections that need no lens profile (FEATURES P8):
+// Lens corrections that need no lens profile:
 // - lateral chromatic aberration: the red and blue images are a little larger or smaller than
 //   the green one, so edges far from the centre show colour fringes. Each scale is measured on
 //   the photo itself (at a fixed analysis size, so a preview and the export agree) and undone;

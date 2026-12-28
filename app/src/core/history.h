@@ -8,7 +8,7 @@
 
 namespace pixelfx::core {
 
-/// Undo and redo for one photo's settings (FEATURES E14, ADR-004): each step is a whole
+/// Undo and redo for one photo's settings: each step is a whole
 /// settings snapshot with a label. Settings are small, so snapshots cost little and undo is
 /// instant. Pure, no Qt objects.
 class History

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Lossless JPEG optimisation through libjpeg-turbo's coefficient API (ADR-010): the DCT
+// Lossless JPEG optimisation through libjpeg-turbo's coefficient API: the DCT
 // coefficients are copied untouched and written again with optimised Huffman tables, as
 // jpegtran -optimize does, so every pixel decodes exactly as before.
 #include "io/compress_internal.h"

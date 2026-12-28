@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The develop settings added for Lightroom compatibility (FEATURES P8): each does what its
+// The develop settings added for Lightroom compatibility: each does what its
 // name says, and its default is no change.
 #include "fixtures.h"
 #include "pfx/color.h"

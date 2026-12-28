@@ -12,7 +12,7 @@
 
 namespace pfx {
 
-// A colour lookup table as a .cube file holds it (FEATURES L5, presets.md section 3): 1D (one
+// A colour lookup table as a .cube file holds it (docs/presets.md section 3): 1D (one
 // curve per channel) or 3D (a cube of colours). Inputs are mapped from [domainMin, domainMax]
 // onto the table; entries are R, G, B triples, red changing fastest.
 struct Lut

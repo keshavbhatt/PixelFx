@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Linear DNG (ADR-012): a small DNG is written here, uncompressed or JPEG XL like a phone's, and
+// Linear DNG: a small DNG is written here, uncompressed or JPEG XL like a phone's, and
 // developed: levels, colour, baseline exposure, the gain table map, orientation and Exif.
 #include "doctest/doctest.h"
 #include "fixtures.h"

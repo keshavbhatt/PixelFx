@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Creative operations for looks (FEATURES E9), checked by their effect.
+// Creative operations for looks, checked by their effect.
 #include "fixtures.h"
 #include "pfx/color.h"
 #include "pfx/pipeline.h"

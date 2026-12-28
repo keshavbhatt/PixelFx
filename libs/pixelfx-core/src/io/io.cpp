@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// Decoding and encoding through libvips; colour conversion through LittleCMS2 in float
-// (ADR-003). The working space is linear Rec.2020; files without a profile are sRGB.
+// Decoding and encoding through libvips; colour conversion through LittleCMS2 in float.
+// The working space is linear Rec.2020; files without a profile are sRGB.
 #include "pfx/io.h"
 
 #include "core/log_internal.h"

@@ -96,16 +96,15 @@ scripts/dev-build.sh --tests
 scripts/dev-run.sh -- photo.jpg
 ```
 
-[`DOCS/BUILDING.md`](DOCS/BUILDING.md) has the requirements, Windows and macOS, the library on
+[`docs/BUILDING.md`](docs/BUILDING.md) has the requirements, Windows and macOS, the library on
 its own, and the CMake options.
 
 ## For developers
 
 - [`libs/pixelfx-core`](libs/pixelfx-core/README.md): **libpixelfx**, the image library behind
   PixelFx. C++20, no Qt, Apache-2.0, with its own `pfx` command line tool.
-- [`DOCS/`](DOCS/README.md): the plan, feature list, design decisions, file formats, coding
-  standards and progress log.
-- [`DOCS/mocks/`](DOCS/mocks/): every screen as an HTML mock.
+- [`docs/`](docs/): building, the coding standards, and the preset and recipe file formats
+  (`docs/presets.md`).
 
 PixelFx 1 lives on the [`legacy-v1`](https://github.com/keshavbhatt/PixelFx/tree/legacy-v1) branch.
 

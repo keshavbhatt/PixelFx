@@ -2,7 +2,7 @@
 # Builds PixelFx on the host against the KDE Qt 6.11 snap SDK (kde-qt6-core24-sdk), the Qt the
 # shipped snap uses at runtime from the kf6-core24 content snap, with the cmake snap the snap
 # build uses, and libvips built against the same SDK (scripts/build-deps.sh). What compiles here
-# is what ships (adapted from the rewrite kit).
+# is what ships.
 #
 #   scripts/dev-build.sh            # RelWithDebInfo into build/app
 #   PIXELFX_BUILD_TYPE=Debug scripts/dev-build.sh

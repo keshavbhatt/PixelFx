@@ -1,8 +1,7 @@
 # Presets, looks, recipes and batch recipes: the file formats
 
-Status: DRAFT for owner review (M0). Becomes binding with ADR-005 once approved; from then on
-any change bumps `version` and adds a migration where documents are read (`readEnvelope` in
-`libs/pixelfx-core/src/recipe/document.cpp`), with a test.
+Any change to these formats bumps `version` and adds a migration where documents are read
+(`readEnvelope` in `libs/pixelfx-core/src/recipe/document.cpp`), with a test.
 
 One JSON envelope for every kind, read and written by libpixelfx (`pfx::Document`), so the
 app, the `pfx` CLI and any other program using the library share one implementation.
@@ -85,10 +84,10 @@ internal units, so a file reads like the panel.
 - Spatial values (`radius`, crop rectangle) are fractions of the long edge or of the image, never
   pixels; grain `size` is a 0 to 100 slider the operation turns into 0.05% to 0.3% of the long
   edge, so the same file gives the same result on a preview and on the
-  full-size export (LESSONS row 3).
+  full-size export.
 - White balance in a preset is `relative` (shift from the photo's own) by default; `absolute`
   (Kelvin) is stored only when the user picked Kelvin.
-- `heal.spots` (recipes version 2, FEATURES E20) lists the photo's healed spots in the order
+- `heal.spots` (recipes version 2) lists the photo's healed spots in the order
   they were made. `x`, `y` and `source` are fractions of the upright photo's width and height
   **before** turns, flips, straightening, perspective and the crop (healing runs first, section
   5), so changing the crop later never moves a spot. `radius` is a fraction of the long edge
@@ -97,8 +96,8 @@ internal units, so a file reads like the panel.
   same offset. Values outside the ranges are clamped; a list that cannot be read is dropped
   with a warning; at most 1000 spots and 4096 points per stroke are kept. Spots belong to one
   photo: Save as preset, copy and paste, and batch recipes never carry them.
-- The Lightroom-compatible settings (presets version 2, recipes and batch recipes version 3,
-  FEATURES P8), each defaulting to no change: `bw` turns the photo black and white and sets how
+- The Lightroom-compatible settings (presets version 2, recipes and batch recipes version 3),
+  each defaulting to no change: `bw` turns the photo black and white and sets how
   light each colour band turns (-100 to 100). `grading` has four ranges (shadows, midtones,
   highlights, global), each with a hue, an amount and a luminance (-100 to 100), plus balance and
   blending (0 to 100, 50 the even overlap). `calibration` moves the red, green and blue primaries
@@ -110,15 +109,15 @@ internal units, so a file reads like the panel.
   (-100 to 100), `detail.sharpen.detail` (0 to 100, 25 the plain mask), the noise reduction detail,
   contrast and smoothness (0 to 100), `detail.ca.auto` (lateral chromatic aberration measured on
   the photo) and `detail.defringe` (purple and green, amount 0 to 20 and a hue range 0 to 100).
-  `detail.lensProfile` (presets version 4, recipes and batch recipes version 5; ADR-013):
+  `detail.lensProfile` (presets version 4, recipes and batch recipes version 5):
   `enable` corrects the photo's lens from its profile, found from the photo's own camera and
   lens, with `distortion` and `vignetting` amounts (0 to 200, 100 the profile as measured).
-  `creative` (the same versions; FEATURES E9, made for look steps): `sepia.amount`,
+  `creative` (the same versions, made for look steps): `sepia.amount`,
   `colorize.amount` with `hue` (0 to 360) and `saturation`, `threshold.amount` with `level`,
   `invert.amount`, `emboss.amount` and `edges.amount` (0 to 100, 0 none), `blur.radius` and
   `pixelate.size` (shares of the long edge, 0 to 0.01).
 - `geometry.perspective.corners` and `keep` (presets version 5, recipes version 6, batch recipes
-  version 7; FEATURES G5): the four corners of something that should be a rectangle, top left
+  version 7): the four corners of something that should be a rectangle, top left
   first, clockwise, as shares (0 to 1) of the straightened photo's width and height; each
   defaults to the photo's own corner, which is no correction. The shape is squared after
   straightening and before the crop, whose rectangle is then a share of the squared picture.
@@ -186,10 +185,10 @@ internal units, so a file reads like the panel.
   deduplicating imports; version 1 ignores it and does not write it.
 - Imported `.cube` (1D and 3D, `DOMAIN_MIN` / `DOMAIN_MAX` and `LUT_3D_INPUT_RANGE` honoured)
   and HaldCLUT pictures become `lut1d` / `lut3d` resources.
-- Each step may later carry `"mask"` (local adjustments, FEATURES E19); the key is reserved.
+- Each step may later carry `"mask"` (local adjustments); the key is reserved.
 - "Bake to .cube" evaluates the colour-only steps (those the registry marks `pointwise`) on a
   33-point grid; spatial steps (grain, vignette, clarity) are listed as left out.
-- History: the M0 draft named example steps (`tone_curve`, `split_tone`, `hsl`) that never
+- History: an early draft named example steps (`tone_curve`, `split_tone`, `hsl`) that never
   existed in the registry and left the params' shape open. No look file was written before
   libpixelfx read and wrote looks (2026-11-05), so this text is version 1 itself, not a change
   to it.
@@ -261,7 +260,7 @@ the output's `colorSpace` and `sharpen`, version 7 the four-corner perspective, 
 - Version 1 batch recipes had none of these keys and read unchanged; there is nothing to
   migrate. A file with a `version` above 8 is refused as made by a newer PixelFx.
 
-## 5. Pipeline order (fixed, documented here and in ADR-004)
+## 5. Pipeline order (fixed)
 
 Input decode and orientation, RAW development, then: lens profile -> chromatic aberration ->
 defringe -> spot heal -> geometry (crop, rotate, perspective, as one resampling) -> noise
@@ -278,12 +277,12 @@ settings are skipped.
 |---|---|---|
 | `.cube` (1D, 3D), `.3dl`, HaldCLUT `.png` | look with one LUT step | exact |
 | RawTherapee `.pp3` | LATER (subset) | |
-| Lightroom / Camera Raw `.xmp` preset (`crs:` namespace) | preset | Every global develop setting (FEATURES P8): Basic (Exposure2012 to Blacks2012, Temperature and Tint relative or Kelvin, Vibrance, Saturation, Texture, Clarity2012, Dehaze), Treatment and ConvertToGrayscale, HSL and GrayMixer (8 bands), ToneCurvePV2012 (and per channel) and the parametric curve with its splits, SplitToning and ColorGrade (all four ranges, luminance, blending, balance), Detail (sharpening amount, radius, detail, masking; noise reduction with detail, contrast and smoothness), AutoLateralCA and Defringe, PostCropVignette (with feather, style, highlights), Grain (with roughness), Calibration (primaries and shadow tint), and the profile (Adobe Monochrome as black and white, Adobe Vivid as the vivid profile, the other Adobe standard profiles as PixelFx's own rendering). The same kind of result, not pixel-identical. LensProfileEnable with its distortion and vignetting scales as the lens profile (ADR-013). A report lists what is skipped: the manual lens corrections, creative and camera profiles PixelFx does not have, masks |
+| Lightroom / Camera Raw `.xmp` preset (`crs:` namespace) | preset | Every global develop setting: Basic (Exposure2012 to Blacks2012, Temperature and Tint relative or Kelvin, Vibrance, Saturation, Texture, Clarity2012, Dehaze), Treatment and ConvertToGrayscale, HSL and GrayMixer (8 bands), ToneCurvePV2012 (and per channel) and the parametric curve with its splits, SplitToning and ColorGrade (all four ranges, luminance, blending, balance), Detail (sharpening amount, radius, detail, masking; noise reduction with detail, contrast and smoothness), AutoLateralCA and Defringe, PostCropVignette (with feather, style, highlights), Grain (with roughness), Calibration (primaries and shadow tint), and the profile (Adobe Monochrome as black and white, Adobe Vivid as the vivid profile, the other Adobe standard profiles as PixelFx's own rendering). The same kind of result, not pixel-identical. LensProfileEnable with its distortion and vignetting scales as the lens profile. A report lists what is skipped: the manual lens corrections, creative and camera profiles PixelFx does not have, masks |
 | darktable style (`.dtstyle`) | LATER | |
 
 ## 7. Watermark (`.pfxwatermark`, version 1)
 
-A saved watermark (FEATURES X10, mock `watermark.html`). The app reads and writes it (text is
+A saved watermark. The app reads and writes it (text is
 drawn with Qt, so this kind stays out of libpixelfx); it uses the envelope of section 1 with
 `kind: "watermark"`. Kept in `<AppData>/watermarks`, one file each, named after the
 watermark; a logo is copied beside it under the same name, and only its file name is stored,

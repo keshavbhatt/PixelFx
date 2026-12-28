@@ -1,4 +1,4 @@
-# Packs the Windows build into MSIX packages for the Microsoft Store (ADR-018).
+# Packs the Windows build into MSIX packages for the Microsoft Store.
 #
 #   scripts/ci/package-windows.ps1 -Build build -Out dist
 #

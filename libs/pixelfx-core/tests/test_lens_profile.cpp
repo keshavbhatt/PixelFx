@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Lens profiles (ADR-013), on a lens database written here: one camera and one lens with a
+// Lens profiles, on a lens database written here: one camera and one lens with a
 // strong vignetting and a barrel distortion, so the tests do not depend on the system's.
 #include "fixtures.h"
 #include "pfx/io.h"

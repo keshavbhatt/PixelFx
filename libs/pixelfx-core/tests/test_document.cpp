@@ -7,7 +7,7 @@
 
 namespace {
 
-// The example of DOCS/presets.md sections 1 and 2 (look, grading, effects and geometry are
+// The example of docs/presets.md sections 1 and 2 (look, grading, effects and geometry are
 // groups of later milestones and must survive as unknown keys).
 const char* const kPresetExample = R"json({
   "format": "pixelfx", "kind": "preset", "version": 1,

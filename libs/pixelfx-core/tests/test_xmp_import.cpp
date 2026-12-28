@@ -57,7 +57,7 @@ TEST_CASE("xmp import: what has no equivalent is reported, neutral values are no
     REQUIRE(r.ok());
     const auto& skipped = r.value().skipped;
     CHECK(std::ranges::find(skipped, "Texture") == skipped.end());           // mapped since P8
-    CHECK(std::ranges::find(skipped, "LensProfileEnable") == skipped.end()); // mapped (ADR-013)
+    CHECK(std::ranges::find(skipped, "LensProfileEnable") == skipped.end()); // mapped
     CHECK(std::ranges::find(skipped, "LensProfileName") == skipped.end());
     CHECK(std::ranges::find(skipped, "Version") == skipped.end());
     CHECK(std::ranges::find(skipped, "GrainAmount") == skipped.end()); // mapped

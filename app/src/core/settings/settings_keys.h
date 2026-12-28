@@ -1,6 +1,6 @@
 #pragma once
 
-// Every settings key, once (CODING_STANDARDS section 7). Format: section/camelCase.
+// Every settings key, once. Format: section/camelCase.
 namespace pixelfx::core::keys {
 
 inline constexpr auto kWindowGeometry = "window/geometry";

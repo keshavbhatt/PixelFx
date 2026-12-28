@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Black and white (FEATURES P8): the photo turned to grey from its luminance, with each colour
+// Black and white: the photo turned to grey from its luminance, with each colour
 // band made lighter or darker by the B&W mix, as a coloured filter on black-and-white film
 // would. A band's change follows how saturated the pixel is, so greys keep their tone.
 #include "ops/hue_bands.h"

@@ -4,7 +4,7 @@
 
 #include <pfx/io.h>
 
-// The one place where pixels cross between libpixelfx and Qt (CODING_STANDARDS section 5).
+// The one place where pixels cross between libpixelfx and Qt.
 namespace pixelfx::services {
 
 /// An sRGB QImage (RGBA8888, tagged sRGB) holding a copy of `image`.

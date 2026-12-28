@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fails when a build file names another version than scripts/deps-pins.sh (ADR-015).
+"""Fails when a build file names another version than scripts/deps-pins.sh.
 
 Every build ships the same libraries: dev builds, Linux CI and the snap read the pins through
 scripts/build-deps.sh; Windows, macOS and the AppImage build them through vcpkg.json and the ports in

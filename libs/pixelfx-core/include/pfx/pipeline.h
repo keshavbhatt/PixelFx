@@ -22,7 +22,7 @@ struct RenderOptions
 
 // Renders `settings` onto `input` (working space) in the fixed pipeline order. Spatial
 // parameters are relative to the image's long edge, so a preview at any size matches the
-// full-size export (ADR-004). Identity settings cost nothing.
+// full-size export. Identity settings cost nothing.
 [[nodiscard]] Result<Image> render(const Image& input, const Settings& settings,
                                    const RenderOptions& options = {});
 // The same, working in `input`'s own memory: for a caller done with the source (an export),

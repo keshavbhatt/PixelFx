@@ -9,7 +9,7 @@
 
 namespace pixelfx::app {
 
-/// What the command line asked for (FEATURES S4, S3).
+/// What the command line asked for.
 struct CliOptions
 {
     QStringList files; ///< absolute paths

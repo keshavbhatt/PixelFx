@@ -40,7 +40,7 @@ class RegionCurveView;
 [[nodiscard]] QString settingLabel(const QString& key);
 
 /// The adjustments panel: groups in a photographer's order,
-/// built from the library's operation registry (ADR-005). It edits a copy of the photo's
+/// built from the library's operation registry. It edits a copy of the photo's
 /// settings and reports every change; it holds no image logic.
 class AdjustPanel : public QWidget
 {

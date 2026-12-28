@@ -1,13 +1,10 @@
 # Coding Standards: PixelFx (Qt 6 / C++20 app and the libpixelfx library)
 
 These are the rules the project follows. They are binding for every commit. When a rule is
-violated for a good reason, the reason goes in a code comment and (if architectural) in
-`DOCS/DECISIONS.md`.
+violated for a good reason, the reason goes in a code comment.
 
-This document is adapted from Omnidict's `DOCS/CODING_STANDARDS.md`, itself from the rewrite
-kit (`rewrite-kit/reference/red-docs/CODING_STANDARDS.md`), with the WebEngine and SQLite rules
-removed and a section for the Qt-free library added (section 11). The goal is the same:
-**small, boring, testable code**.
+The library has its own section (section 11). The goal throughout: **small, boring, testable
+code**.
 
 ---
 
@@ -16,7 +13,7 @@ removed and a section for the Qt-free library added (section 11). The goal is th
 | Item | Rule |
 |---|---|
 | Language | C++20 (`CMAKE_CXX_STANDARD 20`, `CMAKE_CXX_STANDARD_REQUIRED ON`, no extensions) |
-| Qt | Qt 6.11 minimum, everywhere this document or `PLAN.md` mentions a Qt version (see `DECISIONS.md` ADR-000 for the SDK and runtime). No Qt5 compatibility shims. |
+| Qt | Qt 6.11 minimum, everywhere this document mentions a Qt version (the KDE snap SDK and runtime, see `docs/BUILDING.md`). No Qt5 compatibility shims. |
 | Build | CMake >= 3.21, `qt_standard_project_setup()`, `qt_add_executable`. No qmake. |
 | Compiler | GCC >= 12 / Clang >= 15 / MSVC 2022. Warnings on: `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wnon-virtual-dtor -Wold-style-cast`. Warnings are errors in CI (`-Werror` behind the `PIXELFX_WERROR` (app) and `PFX_WERROR` (library) option). |
 | Formatting | `clang-format` with the repo `.clang-format`. Formatting is not reviewed by humans; CI runs `clang-format --dry-run --Werror`. |
@@ -27,7 +24,7 @@ removed and a section for the Qt-free library added (section 11). The goal is th
 
 ## 2. Project layout
 
-PixelFx is a monorepo with two CMake projects (ADR-001):
+PixelFx is a monorepo with two CMake projects:
 
 ```
 pixelfx/
@@ -139,7 +136,7 @@ One class per file pair. Header guards: `#pragma once`.
 * **Timers**: `QTimer::singleShot` with a context object. No busy waiting, no `processEvents()`.
 * **Threads**: the GUI thread only paints and handles input. Rendering, decoding, encoding,
   histograms and batch work run on the render scheduler's worker and the library's thread
-  pool (ADR-006). No `QThread` subclasses; no `processEvents()`; no `QEventLoop` spins.
+  pool. No `QThread` subclasses; no `processEvents()`; no `QEventLoop` spins.
   Results come back by queued signal carrying a generation number, and stale generations are
   dropped.
 * **Logging**: `Q_LOGGING_CATEGORY` per module (`pixelfx.render`, `pixelfx.batch`, ...).
@@ -199,8 +196,6 @@ One class per file pair. Header guards: `#pragma once`.
   `lib: exposure and contrast operations with golden tests` or
   `ui, models: filmstrip selection`. No conventional-commit prefixes, no trailers.
 * One logical change per commit. A commit must build and pass tests on its own.
-* Every feature change updates `DOCS/PROGRESS.md` and, if it adds a user-visible option,
-  `DOCS/FEATURES.md`.
 * No commented-out code. No `TODO` without an issue number: `// TODO(#42): ...`.
 * No dead code "for later". Git remembers.
 
@@ -219,10 +214,10 @@ One class per file pair. Header guards: `#pragma once`.
 | Global mutable state (`static QString g_...`), `extern` variables | untraceable | constructor injection |
 | Third-party code copied into `src/` without a manifest | unmaintained forks | `FetchContent`/submodule with version pinned + `THIRD_PARTY.md` |
 | Feature flags via magic settings keys | undiscoverable | explicit option in settings facade + UI |
-| Decoding, rendering or encoding on the GUI thread | freezes | the render scheduler and thread pool (ADR-006), signals back to the UI |
-| Spawning a process or shell to process an image (v1's `bash -c ./pixel`) | latency, silent failures | libpixelfx in-process (ADR-002) |
-| Qt types in libpixelfx, or a GPL dependency in libpixelfx | breaks reuse and the library licence | plain C++ and the dependencies ADR-003 lists |
-| Pixel-unit spatial parameters (radius in pixels of the preview) | preview and export disagree | parameters relative to the image size (ADR-004) |
+| Decoding, rendering or encoding on the GUI thread | freezes | the render scheduler and thread pool, signals back to the UI |
+| Spawning a process or shell to process an image (v1's `bash -c ./pixel`) | latency, silent failures | libpixelfx in-process |
+| Qt types in libpixelfx, or a GPL dependency in libpixelfx | breaks reuse and the library licence | plain C++ and the dependencies `THIRD_PARTY.md` lists for the library |
+| Pixel-unit spatial parameters (radius in pixels of the preview) | preview and export disagree | parameters relative to the image size |
 
 ---
 
@@ -234,7 +229,7 @@ One class per file pair. Header guards: `#pragma once`.
 * Public headers in `include/pfx/` only; nothing from `src/` leaks into them (pimpl where a
   dependency type would). The public API is versioned (`PFX_VERSION_*`) and every break is in
   the library's `CHANGELOG.md`.
-* Pixels are `float` linear-light RGBA in the library's working space (ADR-004). 8 and 16 bit
+* Pixels are `float` linear-light RGBA in the library's working space. 8 and 16 bit
   exist only at the codec boundary.
 * Operations are pure functions of (input tile, parameters, image geometry); no global state,
   no hidden caches outside the pipeline's cache object. Every operation is registered once with
@@ -247,7 +242,7 @@ One class per file pair. Header guards: `#pragma once`.
   never trust sizes from a file.
 * Logging through a callback the host sets (`pfx::setLogSink`); no `printf`, no `std::cout`
   outside `tools/pfx`.
-* Dependencies: only those named in ADR-003, each with a `THIRD_PARTY.md` row, permissive or
+* Dependencies: only those in the library's section of `THIRD_PARTY.md`, permissive or
   LGPL (dynamically linked); found with `find_package`, fetched with `FetchContent` at a pinned
   tag when the platform lacks them.
 * The library builds and passes its tests on its own (`cmake -S libs/pixelfx-core`) on Linux,
@@ -283,6 +278,4 @@ One class per file pair. Header guards: `#pragma once`.
 - [ ] Unit tests for all library and `app/core/` logic touched; smoke test still passes.
 - [ ] Works on Linux (X11 + Wayland); Windows/macOS-specific code behind platform backends.
 - [ ] Logging category added/used; no silent failures.
-- [ ] `DOCS/FEATURES.md` row updated (status, implementing class).
-- [ ] `DOCS/PROGRESS.md` entry.
-- [ ] No new third-party dependency without an ADR in `DOCS/DECISIONS.md` and a row in `THIRD_PARTY.md`.
+- [ ] No new third-party dependency without a row in `THIRD_PARTY.md`.

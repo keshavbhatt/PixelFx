@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Spot heal (FEATURES E20, DOCS/presets.md group "heal"): each spot or brush stroke is covered
+// Spot heal (docs/presets.md group "heal"): each spot or brush stroke is covered
 // with pixels from its source, shifted by the source offset, with the difference in tone
 // between the two surroundings fitted as a plane and added, then feathered in.
 #include "pfx/heal.h"

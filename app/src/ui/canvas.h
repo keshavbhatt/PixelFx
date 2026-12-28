@@ -43,7 +43,7 @@ public:
 /// does ("Preview of Portrait 400"), with a muted note after it ("click the tile to apply").
 void paintCanvasBanner(QPainter& painter, double canvasWidth, const QString& text, const QString& note);
 
-/// The photo, fitted to the widget on the canvas colour (DESIGN section 2). Shows a status line
+/// The photo, fitted to the widget on the canvas colour. Shows a status line
 /// while opening and the reason when opening failed. In crop mode it draws the crop box over
 /// the whole photo and reports where the box is dragged.
 class Canvas : public QWidget

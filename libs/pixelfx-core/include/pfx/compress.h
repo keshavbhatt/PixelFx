@@ -10,8 +10,8 @@
 
 namespace pfx {
 
-// Making image files smaller without editing them (FEATURES M10). Every step runs in-process
-// through linked libraries (ADR-002, ADR-010); the file keeps its format.
+// Making image files smaller without editing them. Every step runs in-process
+// through linked libraries; the file keeps its format.
 
 enum class JpegCompression
 {

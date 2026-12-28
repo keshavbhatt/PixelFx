@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Golden images (exact output, per operation) and scale tests (a half-size render matches the
-// full-size render downscaled, so previews match exports: ADR-004). Regenerate goldens only on
+// full-size render downscaled, so previews match exports). Regenerate goldens only on
 // purpose: PFX_GOLDEN_UPDATE=1 ctest, then review the image diff like any other change.
 #include "fixtures.h"
 #include "pfx/io.h"

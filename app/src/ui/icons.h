@@ -7,7 +7,7 @@
 
 class QLabel;
 
-// Themed monochrome icons (DESIGN.md): the SVGs under :/icons/ui are drawn in
+// Themed monochrome icons: the SVGs under :/icons/ui are drawn in
 // #000000 and tinted at runtime, so one asset serves both schemes and the
 // accent/muted variants. Rendered pixmaps are cached per (name, colour, size, dpr).
 namespace pixelfx::ui::icons {

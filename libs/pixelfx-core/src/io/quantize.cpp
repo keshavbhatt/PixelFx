@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Palette quantisation (ADR-010). Colours are compared premultiplied, so a colour under little
+// Palette quantisation. Colours are compared premultiplied, so a colour under little
 // alpha counts for little, in 8-bit sRGB values scaled to 0..1.
 #include "pfx/quantize.h"
 

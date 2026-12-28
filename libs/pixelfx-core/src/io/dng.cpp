@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Linear DNG (ADR-012): the demosaiced RAW that phones write (Samsung Expert RAW, Apple ProRAW),
+// Linear DNG: the demosaiced RAW that phones write (Samsung Expert RAW, Apple ProRAW),
 // read here because LibRaw cannot unpack its JPEG XL compression without Adobe's DNG SDK. The
 // data goes through the steps the DNG specification gives for a default rendering: black and
 // white levels, the camera's colour (calibration, colour and forward matrices interpolated for

@@ -35,13 +35,13 @@ private Q_SLOTS:
             known.insert(normalised(n.name));
             QVERIFY2(noticeText(n).size() > 500, qPrintable(n.name));
         }
-        // Table rows of the libpixelfx and app sections; doctest (tests only) and the mocks are
+        // Table rows of the libpixelfx and app sections; doctest (tests only) is
         // not shipped, and a row that says "no notice required" needs none.
         bool shipped = false;
         int rows = 0;
         for (const QString& line : QString::fromUtf8(file.readAll()).split(u'\n')) {
             if (line.startsWith(u"## "_s)) {
-                shipped = !line.contains(u"Mocks"_s);
+                shipped = true;
                 continue;
             }
             if (!shipped || !line.startsWith(u"| "_s) || line.startsWith(u"| Component"_s)) {

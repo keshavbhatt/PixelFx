@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Colour mixer: hue, saturation and luminance for eight colour bands (FEATURES E3). Works on
+// Colour mixer: hue, saturation and luminance for eight colour bands. Works on
 // the perceptual encoding in HSV terms; each pixel's change is blended from the two bands its
 // hue lies between, and fades out toward grey so neutral tones never shift.
 #include "ops/hue_bands.h"

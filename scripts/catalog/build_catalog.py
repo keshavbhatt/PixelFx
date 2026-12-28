@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the built-in preset catalog (FEATURES P9) from catalog.tsv.
+"""Builds the built-in preset catalog from catalog.tsv.
 
 Each row names a Lightroom preset of EmulsionPresets (MIT), the PixelFx category it goes in and
 its PixelFx name. The presets are converted with the library's own importer (`pfx import`), so

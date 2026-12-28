@@ -15,7 +15,7 @@
 
 namespace pixelfx::core {
 
-/// The one settings facade (CODING_STANDARDS section 7): typed accessors, defaults in one
+/// The one settings facade: typed accessors, defaults in one
 /// place, a signal per value the UI reacts to. Owned by Application, passed by reference.
 class Settings : public QObject
 {

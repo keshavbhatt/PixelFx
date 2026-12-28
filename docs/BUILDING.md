@@ -1,6 +1,6 @@
 # Building PixelFx
 
-PixelFx is one repository with two parts (ADR-001):
+PixelFx is one repository with two parts:
 
 | Path | What it is |
 |---|---|
@@ -8,9 +8,9 @@ PixelFx is one repository with two parts (ADR-001):
 | `libs/pixelfx-core/` | libpixelfx, the image library, and its `pfx` command line tool: C++20, no Qt. Apache-2.0. |
 | `scripts/` | Build, run and packaging helpers. |
 | `snap/`, `packaging/` | The snap, the vcpkg ports for Windows and macOS, the store screenshots. |
-| `DOCS/` | Plan, features, decisions, design, file formats, standards, progress (`DOCS/README.md`). |
+| `docs/` | Building, the coding standards, the file formats. |
 
-Every build uses the same library versions, pinned in `scripts/deps-pins.sh` (ADR-015):
+Every build uses the same library versions, pinned in `scripts/deps-pins.sh`:
 Qt 6.11.2, libvips 8.18.7, libheif 1.23.7 with libde265 and dav1d, libjxl 0.12.0, LibRaw 0.22.3
 and Lensfun 0.3.4. `python3 scripts/check-pins.py` checks that every build file agrees.
 
@@ -94,7 +94,5 @@ build/lib/pfx apply --preset libs/pixelfx-core/examples/moody.pfxpreset -o out/ 
 
 ## Before you send a change
 
-Read `DOCS/CODING_STANDARDS.md` (binding) and `DOCS/README.md` (how the project is tracked).
-Run the library tests, `ctest` and the linters. Commits read `area: plain sentence`
-(`lib`, `app`, `ui`, `docs`, `snap`, ...). A visible change starts as an HTML mock in
-`DOCS/mocks/` (`DOCS/DESIGN.md` section 5).
+Read `docs/CODING_STANDARDS.md` (binding). Run the library tests, `ctest` and the linters.
+Commits read `area: plain sentence` (`lib`, `app`, `ui`, `docs`, `snap`, ...).

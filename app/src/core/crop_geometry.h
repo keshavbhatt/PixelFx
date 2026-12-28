@@ -7,7 +7,7 @@
 #include <pfx/geometry.h>
 #include <pfx/settings.h>
 
-// The geometry settings (DOCS/presets.md, group "geometry") as the Crop mode edits them. The
+// The geometry settings (docs/presets.md, group "geometry") as the Crop mode edits them. The
 // library applies quarter turns, then flips, then straightening, then the crop; these helpers
 // keep that order invisible: a turn or a flip acts on the photo as it is shown.
 namespace pixelfx::core {

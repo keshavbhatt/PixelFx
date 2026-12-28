@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// Noise reduction, clarity, texture and sharpening. Radii are fractions of the image's long edge
-// (ADR-004), so the same settings look the same on a preview and on the full-size export.
+// Noise reduction, clarity, texture and sharpening. Radii are fractions of the image's long edge,
+// so the same settings look the same on a preview and on the full-size export.
 #include "image/filters.h"
 #include "ops/ops.h"
 #include "ops/value_table.h"

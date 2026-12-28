@@ -54,7 +54,7 @@ struct PreparedExport
                                        const core::ExportOptions& options, core::NameFacts facts = {},
                                        core::NameClaims* claims = nullptr);
 
-/// Writes a photo with its settings at full resolution on a worker thread (FEATURES X1, X9):
+/// Writes a photo with its settings at full resolution on a worker thread:
 /// decode, render, resize, encode. Export is the only way PixelFx writes an image.
 class Exporter : public QObject
 {

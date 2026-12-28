@@ -55,12 +55,12 @@ struct CompressResult
     pfx::Region spot;
 };
 
-/// A batch recipe file's body as a recipe to run, and back (DOCS/presets.md section 4). Step names
+/// A batch recipe file's body as a recipe to run, and back (docs/presets.md section 4). Step names
 /// go into `names` when given.
 [[nodiscard]] BatchRecipe recipeFromBody(const pfx::BatchBody& body, const QString& sidecarFolder);
 [[nodiscard]] pfx::BatchBody bodyFromRecipe(const BatchRecipe& recipe, const QStringList& names = {});
 
-/// Runs a BatchRecipe over photos in the background (ADR-006), a few at a time so memory stays
+/// Runs a BatchRecipe over photos in the background, a few at a time so memory stays
 /// bounded, reporting each photo; Pause stops starting new ones, Stop drops the rest.
 class BatchRunner : public QObject
 {

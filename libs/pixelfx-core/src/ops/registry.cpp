@@ -143,7 +143,7 @@ void addCalibration(std::vector<OpSpec>& ops)
     ops.push_back({"calibration", "calibration", 1, 32, true, std::move(params)});
 }
 
-// Lens corrections: the lens's own profile (ADR-013; amounts 100 for the profile as measured),
+// Lens corrections: the lens's own profile (amounts 100 for the profile as measured),
 // then those that need none: lateral chromatic aberration found from the photo itself, and
 // purple and green fringes along high-contrast edges.
 void addLensCorrections(std::vector<OpSpec>& ops)
@@ -170,7 +170,7 @@ void addLensCorrections(std::vector<OpSpec>& ops)
           number("detail.defringe.green.hueHigh", 0, 100, 60)}});
 }
 
-// Creative operations for looks (FEATURES E9), after colour grading and before a look's own
+// Creative operations for looks, after colour grading and before a look's own
 // place: amounts 0 to 100, sizes shares of the long edge.
 void addCreative(std::vector<OpSpec>& ops)
 {
@@ -290,7 +290,7 @@ void addCurves(std::vector<OpSpec>& ops)
           number("curves.parametric.split.highlights", 5, 95, 75)}});
 }
 
-// Stages follow DOCS/presets.md section 5; gaps leave room for the operations of later
+// Stages follow docs/presets.md section 5; gaps leave room for the operations of later
 // milestones (lens profile 2, CA 3, defringe 4, heal 5, geometry 10, calibration 32, profile 35, dehaze 45,
 // texture 62, mixer 80, B&W 82, grading 90, creative 91 to 98, look 100, vignette 120 ...).
 std::vector<OpSpec> builtInOps()

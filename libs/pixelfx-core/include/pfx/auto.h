@@ -6,7 +6,7 @@
 
 namespace pfx {
 
-// Settings for Light and Color worked out from the image's statistics (FEATURES E10): exposure
+// Settings for Light and Color worked out from the image's statistics: exposure
 // toward middle grey, blacks and whites stretched when the image does not reach them, a little
 // contrast when tones are bunched, a mild white-balance correction for strong casts, a little
 // vibrance for muted images. Conservative: an image that already looks right changes little.

@@ -94,8 +94,8 @@ private Q_SLOTS:
     {
 #ifdef Q_OS_MACOS
         // Crashes inside the test run on the macOS CI runner only (SIGSEGV after a synthetic double
-        // click); clean under ASan and UBSan on Linux and green on Windows. Open in PROGRESS.
-        QSKIP("Synthetic mouse events crash on the macOS CI runner; see DOCS/PROGRESS.md");
+        // click); clean under ASan and UBSan on Linux and green on Windows. Still open.
+        QSKIP("Synthetic mouse events crash on the macOS CI runner");
 #endif
         AdjustPanel panel;
         panel.show();

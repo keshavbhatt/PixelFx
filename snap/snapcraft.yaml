@@ -1,6 +1,5 @@
 # PixelFx as a snap: core24 with the KDE Neon 6 extension (Qt 6 and KDE Frameworks from the
-# kf6-core24 content snap), built by GitHub Actions only (.github/workflows/snap.yml; ADR-000,
-# PLAN section 8). It is built exactly as a dev build is (ADR-015): scripts/build-deps.sh makes
+# kf6-core24 content snap), built by GitHub Actions only (.github/workflows/snap.yml). It is built exactly as a dev build is: scripts/build-deps.sh makes
 # libvips and the codecs from the pins in scripts/deps-pins.sh against the kde-qt6-core24-sdk
 # snap, scripts/dev-build.sh builds PixelFx against the same SDK, and at run time the image
 # libraries and Qt come from the kf6-core24 runtime, as in dev runs.
@@ -106,7 +105,7 @@ parts:
       - kf6-core24 # the runtime the SDK's libraries resolve into, as in dev builds
     build-packages: [git, curl, make, ninja-build, meson, nasm, pkgconf]
     override-build: |
-      # As on a developer's machine (ADR-015): there the SDK's tools are not first on the path, no
+      # As on a developer's machine: there the SDK's tools are not first on the path, no
       # library path points into the SDK (with it a configure script's test program does not
       # run) and CMake gets the SDK from the build script only.
       unset LD_LIBRARY_PATH CMAKE_PREFIX_PATH

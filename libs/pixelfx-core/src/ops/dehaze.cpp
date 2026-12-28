@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Dehaze (FEATURES E6), after He, Sun and Tang's dark channel prior: in a clear photo almost
+// Dehaze, after He, Sun and Tang's dark channel prior: in a clear photo almost
 // every small area has some channel near black; haze lifts that floor toward the haze colour.
 // The haze colour comes from the haziest bright areas, the haze amount from a minimum filter,
 // smoothed along the photo's edges by a guided filter so no halos form. Negative amounts add

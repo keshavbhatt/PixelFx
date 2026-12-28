@@ -378,7 +378,7 @@ void Document::deliver(const Result& result)
         m_thumbnailSource = std::make_shared<const pfx::Image>(std::move(small).value());
     }
     m_originalScheduler->setSource(result.source);
-    // As it was left (FEATURES E17): the remembered edits are the starting point of the history.
+    // As it was left: the remembered edits are the starting point of the history.
     pfx::Settings start = m_openAsLeft ? result.stored : pfx::Settings{};
     if (m_info.raw && start.isEmpty()) {
         start.set("color.profile", std::string("camera")); // a RAW looks as its camera showed it

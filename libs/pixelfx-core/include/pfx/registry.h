@@ -19,7 +19,7 @@ enum class ParamType
 };
 
 // One adjustable parameter. `key` is its full dotted settings key. Spatial parameters are
-// `relative`: a fraction of the image's long edge, never pixels (ADR-004).
+// `relative`: a fraction of the image's long edge, never pixels.
 struct ParamSpec
 {
     std::string key;
@@ -32,8 +32,8 @@ struct ParamSpec
     std::vector<std::string> choices; // for Choice; the first is the default
 };
 
-// An operation of the pipeline, registered once (ADR-005). `stage` is its place in the fixed
-// order of DOCS/presets.md section 5; `pointwise` operations can be baked into a LUT. A look may
+// An operation of the pipeline, registered once. `stage` is its place in the fixed
+// order of docs/presets.md section 5; `pointwise` operations can be baked into a LUT. A look may
 // use any operation as a step except those that move pixels or need the photo's own facts
 // (`lookStep` false: geometry, heal, the lens profile).
 struct OpSpec

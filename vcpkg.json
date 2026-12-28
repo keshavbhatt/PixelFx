@@ -1,5 +1,5 @@
 {
-  "$comment": "Windows and macOS: every library at the version of scripts/deps-pins.sh (ADR-015); the ports in packaging/vcpkg/ports build libvips, LibRaw and libheif as scripts/build-deps.sh does (libheif without x265, which is GPL and a default feature of vcpkg's own port). scripts/check-pins.py keeps the versions equal. The pcre2 port (under GLib) names the sljit commit its JIT is built from instead of asking GitHub's API, which refuses CI runners without a login.",
+  "$comment": "Windows and macOS: every library at the version of scripts/deps-pins.sh; the ports in packaging/vcpkg/ports build libvips, LibRaw and libheif as scripts/build-deps.sh does (libheif without x265, which is GPL and a default feature of vcpkg's own port). scripts/check-pins.py keeps the versions equal. The pcre2 port (under GLib) names the sljit commit its JIT is built from instead of asking GitHub's API, which refuses CI runners without a login.",
   "name": "pixelfx",
   "version": "2.0.0",
   "dependencies": [

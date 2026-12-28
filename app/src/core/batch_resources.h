@@ -5,7 +5,7 @@
 
 #include <pfx/document.h>
 
-// What a batch recipe file carries so it runs on another machine (DOCS/presets.md section 4,
+// What a batch recipe file carries so it runs on another machine (docs/presets.md section 4,
 // version 2): the user's looks its stack refers to, and the watermark with its logo.
 namespace pixelfx::core {
 

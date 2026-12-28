@@ -7,7 +7,7 @@ class QImage;
 
 namespace pixelfx::core {
 
-/// 256-bin counts per channel of an 8-bit display image (FEATURES E12). Pure.
+/// 256-bin counts per channel of an 8-bit display image. Pure.
 struct Histogram
 {
     std::array<std::array<std::uint32_t, 256>, 3> rgb{};

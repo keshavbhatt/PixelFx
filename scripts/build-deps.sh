@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds libvips from source against the KDE Qt 6.11 snap SDK (kde-qt6-core24-sdk), the same
-# libraries the shipped snap links (ADR-003), into build/deps/prefix, together with the codec
+# libraries the shipped snap links, into build/deps/prefix, together with the codec
 # libraries the SDK has no development files for: libheif (HEIC through libde265, AVIF through
-# dav1d), libjxl (with highway), LibRaw and lensfun (lens profiles, ADR-013). dev-build.sh calls it; it does nothing when the
+# dav1d), libjxl (with highway), LibRaw and lensfun (lens profiles). dev-build.sh calls it; it does nothing when the
 # pinned versions are already built. The snap builds the same versions as parts, the Flatpak as
 # modules.
 #
@@ -18,7 +18,7 @@ CMAKE=/snap/cmake/current/bin/cmake
 PREFIX="${PIXELFX_DEPS_PREFIX:-$DIR/build/deps/prefix}"
 WORK="$DIR/build/deps/work"
 
-# The pinned versions, checksums and addresses (ADR-015).
+# The pinned versions, checksums and addresses.
 # shellcheck source=scripts/deps-pins.sh
 source "$DIR/scripts/deps-pins.sh"
 
@@ -51,11 +51,11 @@ done
 # compiler's: pkg-config drops that -I and the compiler gets the directory with -idirafter
 # (searched after the system headers), as SnapSdkWorkaround.cmake does for Qt. What is built
 # here comes first, then the overlay.
-# The SDK must still carry the pinned Qt and image libraries: every build uses these versions
-# (ADR-015), and a newer SDK would quietly change them here only.
+# The SDK must still carry the pinned Qt and image libraries: every build uses these versions,
+# and a newer SDK would quietly change them here only.
 check_pin() { # <what> <found> <pinned>
     if [ "$2" != "$3" ]; then
-        echo "The SDK has $1 $2, the pins say $3 (scripts/deps-pins.sh, ADR-015)." >&2
+        echo "The SDK has $1 $2, the pins say $3 (scripts/deps-pins.sh)." >&2
         exit 1
     fi
 }

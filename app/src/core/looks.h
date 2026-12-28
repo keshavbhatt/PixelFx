@@ -9,7 +9,7 @@
 #include <pfx/result.h>
 #include <vector>
 
-// Looks (FEATURES L1 to L7): one-click styles with a strength. A photo's
+// Looks: one-click styles with a strength. A photo's
 // settings name its look in the `look` group (presets.md section 2): `look.id` and
 // `look.strength` (0 to 100). Built-in looks are `builtin:<slug>`; the user's are .pfxlook
 // files in <AppData>/looks, named by their document id.

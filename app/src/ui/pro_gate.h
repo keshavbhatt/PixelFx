@@ -61,7 +61,7 @@ private:
     QPushButton* m_freeWay = nullptr;
 };
 
-/// The one place the UI asks whether a Pro feature may run (FEATURES K2): with Pro or in the trial
+/// The one place the UI asks whether a Pro feature may run: with Pro or in the trial
 /// everything goes; on Free a ProPrompt says why not and offers the way on. Without a licence (in
 /// tests) everything goes. The checkout and the PixelFx Pro sheet open from here too.
 class ProGate : public QObject

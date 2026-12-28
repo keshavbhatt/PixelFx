@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Lens profiles (ADR-013): a lens's distortion, lateral chromatic aberration and vignetting,
+// Lens profiles: a lens's distortion, lateral chromatic aberration and vignetting,
 // measured and kept in the lensfun database, undone for the lens a photo was taken with. The
 // lens is found from the photo's Exif; a preset only turns the correction on.
 #pragma once

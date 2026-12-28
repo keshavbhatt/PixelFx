@@ -156,7 +156,7 @@ private Q_SLOTS:
         QCOMPARE(window.document().settings().text("look.id", ""), std::string("builtin:mono"));
         QTest::keyClick(&window, Qt::Key_Z, Qt::ControlModifier);
         QVERIFY(!window.document().settings().contains("look.id"));
-        // The main menu lists the window's own actions, with their shortcuts (menu.html).
+        // The main menu lists the window's own actions, with their shortcuts.
         QStringList entries;
         for (auto* button : window.findChildren<QToolButton*>()) {
             if (button->menu() != nullptr) {

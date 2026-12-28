@@ -1,6 +1,6 @@
-# The app, layered (CODING_STANDARDS section 2): core -> services -> ui -> app. Each layer is a
+# The app, layered: core -> services -> ui -> app. Each layer is a
 # static library so the linker enforces the direction.
-# Qt's Linguist tools build the English plural forms (ADR-014); optional.
+# Qt's Linguist tools build the English plural forms; optional.
 find_package(Qt6 ${PIXELFX_QT_MIN_VERSION} QUIET COMPONENTS LinguistTools)
 
 # The Ktechpit licensing module (its own licence, LICENSING.md), used by services.

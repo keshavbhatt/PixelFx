@@ -19,11 +19,11 @@ include(FetchContent)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(VIPS REQUIRED IMPORTED_TARGET vips-cpp>=8.15)
 pkg_check_modules(LCMS2 REQUIRED IMPORTED_TARGET lcms2>=2.14)
-# libjpeg-turbo's coefficient API and zlib for compressing files (ADR-010).
+# libjpeg-turbo's coefficient API and zlib for compressing files.
 pkg_check_modules(JPEG REQUIRED IMPORTED_TARGET libjpeg)
 pkg_check_modules(ZLIB REQUIRED IMPORTED_TARGET zlib)
 find_package(Threads REQUIRED)
-# Lens profiles (ADR-013): AUTO uses lensfun when it is found, ON requires it, OFF leaves it out
+# Lens profiles: AUTO uses lensfun when it is found, ON requires it, OFF leaves it out
 # (the lens profile step then does nothing).
 set(PFX_WITH_LENSFUN AUTO CACHE STRING "Lens profiles through lensfun: AUTO, ON or OFF")
 if(PFX_WITH_LENSFUN STREQUAL "ON")
@@ -32,7 +32,7 @@ elseif(PFX_WITH_LENSFUN STREQUAL "AUTO")
     pkg_check_modules(LENSFUN IMPORTED_TARGET lensfun>=0.3.2)
 endif()
 
-# JSON for the document formats (ADR-007). Private: never in the public headers.
+# JSON for the document formats. Private: never in the public headers.
 FetchContent_Declare(nlohmann_json
     URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
     URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa

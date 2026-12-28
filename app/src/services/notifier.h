@@ -5,7 +5,7 @@
 
 namespace pixelfx::services {
 
-/// The desktop's notifications (FEATURES S6, ADR-011): on Linux the notification portal inside
+/// The desktop's notifications: on Linux the notification portal inside
 /// Flatpak and org.freedesktop.Notifications elsewhere, over D-Bus. Elsewhere, and when no
 /// notification service answers, nothing is shown.
 class Notifier : public QObject

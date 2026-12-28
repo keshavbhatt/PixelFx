@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Making files smaller in their own format (FEATURES M10, ADR-010). Decoding goes through
+// Making files smaller in their own format. Decoding goes through
 // libvips; JPEG is transcoded through libjpeg, PNG and GIF are written by our own encoders,
 // TIFF and lossless WebP are encoded again by libvips.
 #include "pfx/compress.h"

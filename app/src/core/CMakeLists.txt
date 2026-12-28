@@ -62,7 +62,7 @@ qt_add_resources(pixelfx_core "pixelfx_notices"
     PREFIX "/"
     BASE "${_pixelfx_resources}"
     FILES ${_pixelfx_notices})
-# The built-in preset catalog (FEATURES P9): one .pfxpreset per preset, a folder per category.
+# The built-in preset catalog: one .pfxpreset per preset, a folder per category.
 file(GLOB_RECURSE _pixelfx_catalog "${_pixelfx_resources}/presets/*.pfxpreset")
 if(_pixelfx_catalog)
     qt_add_resources(pixelfx_core "pixelfx_presets"
@@ -70,7 +70,7 @@ if(_pixelfx_catalog)
         BASE "${_pixelfx_resources}"
         FILES ${_pixelfx_catalog})
 endif()
-# The built-in looks (FEATURES L3): :/looks/<category>/<NN>-<slug>.pfxlook, numbered in display order.
+# The built-in looks: :/looks/<category>/<NN>-<slug>.pfxlook, numbered in display order.
 file(GLOB_RECURSE _pixelfx_looks CONFIGURE_DEPENDS "${_pixelfx_resources}/looks/*.pfxlook")
 qt_add_resources(pixelfx_core "pixelfx_looks"
     PREFIX "/"
@@ -82,7 +82,7 @@ qt_add_resources(pixelfx_core "pixelfx_changelog"
     FILES "${PROJECT_SOURCE_DIR}/CHANGELOG.md")
 
 # English plural forms ("1 photo", "2 photos"): tr("%n photos", nullptr, n) needs a translation
-# even in the source language. Built when Qt's Linguist tools are there (ADR-014); without them
+# even in the source language. Built when Qt's Linguist tools are there; without them
 # every count reads in the plural. Found in app/src/CMakeLists.txt.
 if(Qt6LinguistTools_FOUND)
     qt_add_lrelease(

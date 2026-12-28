@@ -55,7 +55,7 @@ QStringList countsInCode()
 
 } // namespace
 
-// Every count in the app's texts has its English singular (ADR-014): a tr("... %n ...") with no
+// Every count in the app's texts has its English singular: a tr("... %n ...") with no
 // entry in app/i18n/pixelfx_en.ts would read "1 photos".
 class TestPlurals : public QObject
 {

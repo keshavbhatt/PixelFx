@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// A GIF89a writer (ADR-010). Frames are stored without loss: a frame keeps only the rectangle
+// A GIF89a writer. Frames are stored without loss: a frame keeps only the rectangle
 // that changed, unchanged pixels inside it transparent, when no pixel turns transparent along
 // the way; otherwise every frame is whole and clears the one before it.
 #include "io/compress_internal.h"

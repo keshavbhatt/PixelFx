@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Creative operations, from PixelFx 1, as steps for looks (FEATURES E9): sepia, colorize,
+// Creative operations, from PixelFx 1, as steps for looks: sepia, colorize,
 // threshold, invert, blur, pixelate, emboss and edges. Each has an amount (0 none, 100 full) or a
 // size; sizes are shares of the long edge, so a preview and the export agree.
 #include "image/filters.h"

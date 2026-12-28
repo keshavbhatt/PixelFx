@@ -1,5 +1,5 @@
 # shellcheck shell=bash disable=SC2034 # sourced; the variables are read by the scripts that source it
-# The libraries PixelFx is built with, the same in every build (ADR-015): dev builds, Linux CI
+# The libraries PixelFx is built with, the same in every build: dev builds, Linux CI
 # and the snap (scripts/build-deps.sh, snap/snapcraft.yaml), Windows and macOS (vcpkg.json and
 # its ports in packaging/vcpkg). scripts/check-pins.py fails when a build file says otherwise.
 # Sourced by bash scripts; read line by line by check-pins.py, so keep one NAME=value a line.

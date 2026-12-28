@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// A PNG writer on zlib (ADR-010): the container, the five row filters and the palette chunks are
+// A PNG writer on zlib: the container, the five row filters and the palette chunks are
 // small enough to own, which keeps every chunk of the original in its required place.
 #include "io/compress_internal.h"
 

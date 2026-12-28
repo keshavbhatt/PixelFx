@@ -36,7 +36,7 @@ struct Quantized
     int quality = 100;
 };
 
-// Reduces the image to a palette (ADR-010): colours are binned, split by median cut on the
+// Reduces the image to a palette: colours are binned, split by median cut on the
 // largest error, refined by k-means, then mapped with error diffusion. Fully transparent pixels
 // share one entry. Images with few enough colours get exactPalette's result at quality 100.
 [[nodiscard]] Quantized quantize(const Rgba8Image& image, const QuantizeOptions& options = {});

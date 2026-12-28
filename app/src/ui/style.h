@@ -51,7 +51,7 @@ inline constexpr int kGapItems = 10;   ///< a picture or icon and its text; a fo
 inline constexpr int kGapGroups = 12;  ///< groups in a column: a sheet's parts, a form's rows
 inline constexpr int kGapColumns = 20; ///< columns side by side
 
-/// The design tokens of DOCS/DESIGN.md section 1.
+/// The design tokens: colours, type, spacing and radii.
 struct Tokens
 {
     QColor accent;
@@ -82,7 +82,7 @@ struct Tokens
 
 [[nodiscard]] const Tokens& darkTokens();
 [[nodiscard]] const Tokens& lightTokens();
-/// The tokens in use. Dark is the default (DESIGN section 1).
+/// The tokens in use. Dark is the default.
 [[nodiscard]] const Tokens& tokens();
 /// Chooses the light or dark tokens; call before applyStyle and before any window is built
 /// (switchTheme changes it while PixelFx runs).

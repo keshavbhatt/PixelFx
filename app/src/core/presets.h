@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-// Presets (FEATURES P1 to P4): saved subsets of
+// Presets: saved subsets of
 // a photo's settings. A preset holds whole "units" (the rows of Save as preset); applying it
 // replaces those units and leaves every other setting of the photo as it is, so presets stack.
 namespace pixelfx::core {

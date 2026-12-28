@@ -17,7 +17,7 @@ class SingleInstance;
 
 /// Sets identity (names, version, profile suffix), parses the command line, owns Settings and
 /// the single-instance guard, and hands them out by reference: the only sanctioned global
-/// (CODING_STANDARDS section 4).
+///.
 class Application : public QApplication
 {
     Q_OBJECT

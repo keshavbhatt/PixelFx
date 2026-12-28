@@ -28,14 +28,7 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Keshav Bhatt (Ktechpit)"
 SPDX-License-Identifier = "LicenseRef-Ktechpit-Licensing-Module"
 
-# The mock helpers embed Lucide glyph paths (ISC); the rest of the file is ours.
-[[annotations]]
-path = "DOCS/mocks/mock.js"
-precedence = "override"
-SPDX-FileCopyrightText = ["2026 Keshav Bhatt (Ktechpit)", "2026 Lucide Icons and Contributors"]
-SPDX-License-Identifier = "GPL-3.0-or-later AND ISC"
-
-# UI glyphs from Lucide (ISC), normalised by the rewrite kit's icons/pull.sh.
+# UI glyphs from Lucide (ISC).
 [[annotations]]
 path = "app/src/resources/icons/ui/**"
 precedence = "override"
@@ -51,7 +44,7 @@ SPDX-FileCopyrightText = ["2026 peva3", "2026 Keshav Bhatt (Ktechpit)"]
 SPDX-License-Identifier = "MIT"
 
 # vcpkg ports, adapted from microsoft/vcpkg (MIT): libvips with the formats PixelFx uses, LibRaw
-# without JasPer, libheif without an encoder, zlib with its Xcode fix, pcre2 with its sljit commit named (ADR-015).
+# without JasPer, libheif without an encoder, zlib with its Xcode fix, pcre2 with its sljit commit named.
 [[annotations]]
 path = "packaging/vcpkg/ports/**"
 precedence = "override"

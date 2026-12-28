@@ -114,7 +114,7 @@ std::optional<Curve> curveFrom(const std::vector<std::string>& points)
 }
 
 // crs: settings that are about the preset itself, not the photo: never reported. Lightroom's
-// own lens profile names are among them: PixelFx finds each photo's lens itself (ADR-013).
+// own lens profile names are among them: PixelFx finds each photo's lens itself.
 const std::set<std::string>& bookkeeping()
 {
     static const std::set<std::string> keys = {"Version",

@@ -17,7 +17,7 @@ struct CurvePoint
 };
 using Curve = std::vector<CurvePoint>;
 
-// A healed spot (FEATURES E20, DOCS/presets.md group "heal"): the area around `x`, `y` is
+// A healed spot (docs/presets.md group "heal"): the area around `x`, `y` is
 // covered with the area around `sourceX`, `sourceY`, matched in tone to its surroundings.
 // Positions are fractions of the upright photo's width and height before turns, straightening
 // and the crop, so cropping later never moves a spot; `radius` is a fraction of the long edge.
@@ -42,7 +42,7 @@ using Value = std::variant<double, bool, std::string, Curve, Spots>;
 
 // The settings of a photo (a recipe) or part of them (a preset), keyed by dotted paths such
 // as "light.exposure" or "detail.sharpen.amount". The first segment is the group, as in
-// DOCS/presets.md section 2. A missing key means "the operation's default" in a recipe and
+// docs/presets.md section 2. A missing key means "the operation's default" in a recipe and
 // "leave the photo's own value" in a preset. Values are in the units the registry declares.
 class Settings
 {

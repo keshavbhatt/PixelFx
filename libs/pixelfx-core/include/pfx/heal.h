@@ -6,7 +6,7 @@
 
 namespace pfx {
 
-// Spot heal (FEATURES E20). render() heals the spots of the "heal.spots" setting first of all,
+// Spot heal. render() heals the spots of the "heal.spots" setting first of all,
 // on the upright photo; these are the same steps for a host that wants them on their own.
 
 // Covers `spot` on `image` with its source, the source's tone fitted to the area around the

@@ -47,8 +47,9 @@ Thumbs.db
 /PixelFx/
 /pixel/
 
-# Business notes and keyword research (kept local, never published)
-/DOCS/private/
+# Maintainer notes, kept local
+/DOCS/
+/CLAUDE.md
 
 # Logs written by tools run in the repository
 aqtinstall.log

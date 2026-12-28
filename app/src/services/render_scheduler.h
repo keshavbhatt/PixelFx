@@ -14,7 +14,7 @@
 
 namespace pixelfx::services {
 
-/// Renders a photo's preview with given settings on a worker thread (ADR-006). One render runs
+/// Renders a photo's preview with given settings on a worker thread. One render runs
 /// at a time; while it runs, only the newest request waits, so dragging a slider never builds a
 /// queue. A new source drops whatever was waiting and any result still in flight.
 class RenderScheduler : public QObject

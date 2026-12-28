@@ -1,7 +1,7 @@
 # Microsoft Store listing (en-us)
 
 Pasted into Partner Center (PixelFx, Store ID 9P568SPSKG2C) by hand. Release text rules apply:
-no accounts or licensing words (CLAUDE.md). Limits are Partner Center's.
+no accounts or licensing words. Limits are Partner Center's.
 
 ## Product name
 

@@ -12,7 +12,7 @@
 namespace pfx {
 
 // A Lightroom or Camera Raw preset (.xmp, the crs: settings) read as a PixelFx preset
-// (DOCS/presets.md section 6). What PixelFx has an equivalent for is mapped, approximately;
+// (docs/presets.md section 6). What PixelFx has an equivalent for is mapped, approximately;
 // `skipped` names every other setting the preset changes (profiles, masks, lens corrections,
 // Texture ...), for the user-facing report. Settings at their neutral value are not reported.
 struct XmpImport

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Linear DNG and the previews inside camera RAW files (ADR-012).
+// Linear DNG and the previews inside camera RAW files.
 #pragma once
 
 #include "pfx/io.h"

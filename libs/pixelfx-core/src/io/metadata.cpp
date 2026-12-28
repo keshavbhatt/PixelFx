@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Removing location from metadata without a metadata library (ADR-003): the Exif GPS block is
+// Removing location from metadata without a metadata library: the Exif GPS block is
 // unlinked and zeroed, and XMP's exif:GPS properties are dropped. Anything malformed is left as
 // it is rather than guessed at.
 #include "io/compress_internal.h"

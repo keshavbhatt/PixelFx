@@ -1,6 +1,6 @@
 // PixelFx entry point: identity and command line (Application), then the main window.
 //
-// Debug hooks for headless checks (documented, not hidden; rewrite kit R-ADR-010):
+// Debug hooks for headless checks (documented, not hidden):
 //   PIXELFX_DEBUG_OPEN=<file>          open this photo at start
 //   PIXELFX_DEBUG_WINDOW_SIZE=<w>x<h>  window size
 //   PIXELFX_DEBUG_PRESET=<file>        apply this preset or recipe once the photo is open
@@ -591,12 +591,12 @@ void applyDebugHooks(pixelfx::ui::MainWindow& window, QStringList& files)
 }
 
 // pixelfx --batch recipe.pfxbatch files...: the recipe on every file, no window; a line per
-// photo, and exit code 1 when one was not saved (Batch page notes, FEATURES M6).
+// photo, and exit code 1 when one was not saved.
 int runBatch(pixelfx::app::Application& app)
 {
     QTextStream out(stdout);
     QTextStream err(stderr);
-    // Batch from the command line is Pro (FEATURES K2): the last answer of the server, no wait.
+    // Batch from the command line is Pro: the last answer of the server, no wait.
     pixelfx::services::LicenseService license;
     license.start(false);
     if (!license.hasPro()) {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Calibration and profile (FEATURES P8), the colour a camera profile gives before any slider:
+// Calibration and profile, the colour a camera profile gives before any slider:
 // - calibration turns each primary toward its neighbours (hue) and makes it purer or greyer
 //   (saturation), as one matrix that keeps white white, and tints the shadows green or magenta;
 // - the vivid profile adds the contrast and colour of Lightroom's Adobe Vivid; camera, the base

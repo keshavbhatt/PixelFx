@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Effects, applied last (DOCS/presets.md section 5): vignette, grain, fade. Every distance is a
+// Effects, applied last (docs/presets.md section 5): vignette, grain, fade. Every distance is a
 // share of the image, so a preview and the full-size export look the same.
 #include "ops/ops.h"
 #include "ops/value_table.h"

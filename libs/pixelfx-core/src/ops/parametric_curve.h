@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The parametric curve (FEATURES P8): four tone regions, as Lightroom's, lifted or lowered and
+// The parametric curve: four tone regions, as Lightroom's, lifted or lowered and
 // split at three movable points. Shared by the curves operation and the public sampler.
 #pragma once
 

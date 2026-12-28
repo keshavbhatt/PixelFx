@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The encoders behind pfx::compress (ADR-010).
+// The encoders behind pfx::compress.
 #pragma once
 
 #include "pfx/io.h"

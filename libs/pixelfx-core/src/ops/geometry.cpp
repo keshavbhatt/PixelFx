@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Geometry (DOCS/presets.md section 5, first in the pipeline): quarter turns, then flips, then
+// Geometry (docs/presets.md section 5, first in the pipeline): quarter turns, then flips, then
 // the keystone sliders, then straightening by a small angle with the empty corners trimmed, then
 // the four-corner perspective, then the crop. The corners are shares of the straightened image
-// and the crop a share of what comes out, so they mean the same at any resolution (ADR-004).
+// and the crop a share of what comes out, so they mean the same at any resolution.
 #include "pfx/geometry.h"
 
 #include "core/parallel.h"

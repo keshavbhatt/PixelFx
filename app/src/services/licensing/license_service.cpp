@@ -51,7 +51,7 @@ LicenseService::~LicenseService() = default;
 void LicenseService::start(bool online)
 {
 #ifdef QT_DEBUG
-    // Debug builds only (rewrite kit R-ADR-010): PIXELFX_DEBUG_LICENSE=pro|trial|free|neterr
+    // Debug builds only: PIXELFX_DEBUG_LICENSE=pro|trial|free|neterr
     // stands in for the server so every state can be seen.
     if (const QString sim = qEnvironmentVariable("PIXELFX_DEBUG_LICENSE"); !sim.isEmpty()) {
         using S = AccountLicenseManager::DebugLicenseState;

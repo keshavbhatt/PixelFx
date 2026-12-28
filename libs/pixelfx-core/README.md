@@ -15,7 +15,7 @@ Apache-2.0. Part of the PixelFx repository (`libs/pixelfx-core`), built and test
   (temperature, tint), vibrance and saturation, curves (RGB and per channel), clarity,
   sharpening, noise reduction (luminance and colour), dehaze; geometry (quarter turns, flips,
   straightening, crop); colour mixer (eight bands); colour grading (split toning); effects (vignette, grain, fade).
-- Reads and writes PixelFx preset and recipe files (`DOCS/presets.md` in the repository).
+- Reads and writes PixelFx preset and recipe files (`docs/presets.md` in the repository).
 - Saves JPEG, PNG and TIFF (8 or 16 bit), WebP, AVIF and JPEG XL with an embedded sRGB profile,
   keeping Exif, XMP and IPTC metadata.
 - Makes files smaller in their own format: lossless JPEG optimisation, the smallest lossless PNG,

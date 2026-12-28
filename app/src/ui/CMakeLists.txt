@@ -1,4 +1,4 @@
-# ui: widgets. Tokens come from DOCS/DESIGN.md section 1; screens follow the approved mocks.
+# ui: widgets. The design tokens live in style.h.
 qt_add_library(pixelfx_ui STATIC
     adjust_group.cpp
     adjust_group.h

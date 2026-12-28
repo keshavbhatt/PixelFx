@@ -84,8 +84,8 @@ constexpr double kRadiusPixels = 6000.0;
 // The histogram and the buttons under it sit 12 px from the panel's sides.
 constexpr int kHistogramSide = 12;
 
-// The panel's order and wording (DESIGN section 3), Lightroom's words for
-// every setting. Ranges, defaults and units come from the registry; names live here (ADR-005).
+// The panel's order and wording, Lightroom's words for
+// every setting. Ranges, defaults and units come from the registry; names live here.
 GroupSpec lightGroup()
 {
     return {QT_TRANSLATE_NOOP("AdjustPanel", "Light"),

@@ -1,4 +1,4 @@
-# The built-in preset catalog (FEATURES P9): source preset	category	PixelFx name.
+# The built-in preset catalog: source preset	category	PixelFx name.
 # Sources: EmulsionPresets (MIT, github.com/peva3/EmulsionPresets); names carry no brand,
 # product or real person. scripts/catalog/build_catalog.py turns them into .pfxpreset files.
 Adox Color Implosion	film-color	Broken colour experiment

@@ -46,9 +46,9 @@ struct DocumentInfo
     bool lensProfiles = false; ///< lens profiles are available (a Lensfun database was read)
 };
 
-/// One open photo (PLAN section 6): its decoded preview-size source, its settings and their
+/// One open photo: its decoded preview-size source, its settings and their
 /// history. Opening decodes on a worker; every settings change re-renders on a worker through
-/// the RenderScheduler, newest request first (ADR-006).
+/// the RenderScheduler, newest request first.
 class Document : public QObject
 {
     Q_OBJECT

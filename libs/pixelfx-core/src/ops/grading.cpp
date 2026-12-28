@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Colour grading (FEATURES E8, DOCS/presets.md "grading"): a colour for the shadows, the
+// Colour grading (docs/presets.md "grading"): a colour for the shadows, the
 // midtones and the highlights and one for the whole picture, each with an amount and a
 // luminance. Balance moves where shadows end and highlights begin; blending widens or narrows
 // the overlap between the ranges. Tints add colour without changing a pixel's lightness; the

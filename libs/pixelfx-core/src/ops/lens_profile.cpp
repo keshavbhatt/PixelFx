@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Lens profiles through lensfun (ADR-013). Vignetting is undone first, on the pixels as the lens
+// Lens profiles through lensfun. Vignetting is undone first, on the pixels as the lens
 // drew them, then distortion and lateral chromatic aberration in one resampling, scaled so the
 // corrected picture fills the frame. Both have an amount (100 the profile's own, 0 none, 200
 // twice). lensfun works on coordinates relative to the image and its sensor, so a preview and

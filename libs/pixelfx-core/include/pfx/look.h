@@ -11,7 +11,7 @@
 
 namespace pfx {
 
-// One step of a look (DOCS/presets.md section 3): a registry operation with its own settings
+// One step of a look (docs/presets.md section 3): a registry operation with its own settings
 // (full keys, "light.exposure"), or "lut" with `resource` (a name in the look's resources) and
 // `mix` (0 to 100). Disabled steps are kept, not run.
 struct LookStep
@@ -23,7 +23,7 @@ struct LookStep
     bool operator==(const LookStep&) const = default;
 };
 
-// A look, the user's "filter": an ordered stack of steps with one strength (FEATURES L1 to L6).
+// A look, the user's "filter": an ordered stack of steps with one strength.
 struct Look
 {
     std::string category;

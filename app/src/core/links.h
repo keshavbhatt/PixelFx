@@ -13,7 +13,7 @@ namespace pixelfx::core {
 {
     return QStringLiteral("https://github.com/keshavbhatt/PixelFx/issues");
 }
-/// The online guide is the repository's wiki (owner, 2026-11-06).
+/// The online guide is the repository's wiki.
 [[nodiscard]] inline QString guideUrl()
 {
     return QStringLiteral("https://github.com/keshavbhatt/PixelFx/wiki");

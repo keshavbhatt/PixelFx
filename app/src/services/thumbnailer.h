@@ -21,7 +21,7 @@ struct Thumbnail
     QDateTime edited; ///< when its edits were last saved; invalid when it has none
 };
 
-/// Makes thumbnails on worker threads (ADR-006), two at a time, and reports each when ready.
+/// Makes thumbnails on worker threads, two at a time, and reports each when ready.
 class Thumbnailer : public QObject
 {
     Q_OBJECT

@@ -7,7 +7,7 @@
 namespace pfx {
 
 // A float RGBA image in the library's working space: linear light, Rec.2020 primaries, D65
-// white (ADR-004). Values may exceed 1.0 (highlights with headroom); alpha is straight (not
+// white. Values may exceed 1.0 (highlights with headroom); alpha is straight (not
 // premultiplied). Pixels are interleaved R, G, B, A, row by row.
 class Image
 {

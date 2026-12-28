@@ -8,7 +8,7 @@
 #   pixelfx_runtime_export       <name> <value>
 #
 # The dev build links against the kde-qt6-core24-sdk snap and runs against the kf6-core24 content
-# snap: the libraries the shipped snap uses (adapted from the rewrite kit). Host glibc stays
+# snap: the libraries the shipped snap uses. Host glibc stays
 # authoritative (the content snap carries no libc).
 
 PIXELFX_RT=/snap/kf6-core24/current

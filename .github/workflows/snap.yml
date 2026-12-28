@@ -1,5 +1,5 @@
-# Builds the snap on GitHub's CI for amd64 (never on a developer machine; ADR-000, PLAN section
-# 8; KDE publishes its Qt SDK snap for amd64 only) and publishes it:
+# Builds the snap on GitHub's CI for amd64 (never on a developer machine;
+# KDE publishes its Qt SDK snap for amd64 only) and publishes it:
 #   CI passed on main   -> edge      (version 2.0.0+git<hash>), the commit CI tested
 #   version tag v2.0.0  -> stable and edge (version 2.0.0; the tag must match project(VERSION))
 # Edge is where a build is checked before it is tagged. A commit whose tests fail is never built

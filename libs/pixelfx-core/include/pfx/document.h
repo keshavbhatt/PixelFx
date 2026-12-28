@@ -21,7 +21,7 @@ enum class DocumentKind
     Batch,
 };
 
-// The version this library writes, per kind (DOCS/presets.md). Looks are at 1. Presets are at
+// The version this library writes, per kind (docs/presets.md). Looks are at 1. Presets are at
 // 2: version 2 added the Lightroom-compatible settings (B&W, full colour grading, Texture,
 // Calibration, the profile, the secondary detail and effects settings, the parametric curve
 // and the lens corrections). Batch recipes are at 3: version 2 added the user's looks
@@ -36,7 +36,7 @@ inline constexpr int kBatchVersion = 8;
 inline constexpr int kRecipeVersion = 7;
 [[nodiscard]] int currentVersion(DocumentKind kind);
 
-// A step of a batch recipe's stack (DOCS/presets.md section 4): settings applied onto each
+// A step of a batch recipe's stack (docs/presets.md section 4): settings applied onto each
 // photo. A look on its own is a step whose settings are only `look.id` and `look.strength`.
 struct BatchStep
 {
@@ -79,7 +79,7 @@ struct BatchBody
     bool operator==(const BatchBody&) const = default;
 };
 
-// The JSON envelope shared by every PixelFx file (DOCS/presets.md section 1): recipe, preset,
+// The JSON envelope shared by every PixelFx file (docs/presets.md section 1): recipe, preset,
 // look and batch bodies.
 struct Document
 {
@@ -93,7 +93,7 @@ struct Document
     std::string generator;
     std::string workingSpace = "rec2020-linear";
     Settings settings;
-    // Recipe documents (sidecars): the photo they belong to (DOCS/presets.md section 4). The
+    // Recipe documents (sidecars): the photo they belong to (docs/presets.md section 4). The
     // fingerprint re-attaches a sidecar to a photo that was moved or renamed.
     std::string sourceName;
     std::uint64_t sourceSize = 0;
