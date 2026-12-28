@@ -115,6 +115,11 @@ Decisions the work stopped at; everything else went ahead within the approved mo
 - AppImage (issue #5): `.github/workflows/appimage.yml`, x86_64, official Qt and the image
   libraries through vcpkg at the pinned versions. On a tag it also makes the GitHub release, the
   first of this repository. No ARM build yet.
+- vcpkg's libheif brings x265 (GPL) as a default feature and dav1d as a plugin no package carried:
+  the 2.0.4 Windows build has x265, and probably cannot open AVIF (not tried). A port of our own
+  builds libheif as `scripts/build-deps.sh` does, for Windows, macOS and the AppImage.
+- The AppImage tried on Arch and in a bare Ubuntu 24.04 container: HEIC, AVIF and the photos that
+  crashed 2.0.4 are exported. A version tag's snap now goes to edge as well as stable.
 - The metainfo has the extended description and the donation and contact links; the snap's text
   follows it. The module licence names PixelFx.
 

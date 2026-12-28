@@ -236,6 +236,7 @@ jobs:
         if: steps.ver.outputs.tag != ''
         env:
           VERSION: ${{ steps.ver.outputs.version }}
+        # The changelog section, then packaging/release-install.md.
         run: scripts/ci/release-notes.sh "$VERSION" > notes.md
 
       - name: Attach it to the release
