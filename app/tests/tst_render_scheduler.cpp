@@ -3,10 +3,12 @@
 #include <QSignalSpy>
 #include <QTest>
 
+#include <chrono>
 #include <memory>
 #include <pfx/image.h>
 
 using pixelfx::services::RenderScheduler;
+using namespace std::chrono_literals;
 
 class TestRenderScheduler : public QObject
 {
@@ -30,6 +32,8 @@ private Q_SLOTS:
     static void aDragIsDraftedThenDrawnSharp()
     {
         RenderScheduler scheduler;
+        // Wide enough for a slow machine, where the first render alone outlasts the usual gap.
+        scheduler.setDragTiming(1min, 1s);
         scheduler.setSource(source());
         QSignalSpy rendered(&scheduler, &RenderScheduler::rendered);
         scheduler.request(exposure(0.1), true); // the first step: full size
@@ -44,7 +48,7 @@ private Q_SLOTS:
         QCOMPARE(rendered.at(2).at(0).value<QImage>().size(), QSize(400, 300));
         QCOMPARE(rendered.at(2).at(1).value<pfx::Settings>(), exposure(0.2));
         QVERIFY(!scheduler.isBusy());
-        QTest::qWait(300);
+        QTest::qWait(1300);
         QCOMPARE(rendered.count(), 3); // and nothing more
     }
 

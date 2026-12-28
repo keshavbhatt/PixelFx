@@ -8,18 +8,16 @@
 #include <QTimer>
 #include <QtConcurrent/QtConcurrentRun>
 
+#include <chrono>
 #include <pfx/image.h>
 #include <pfx/io.h>
 #include <pfx/pipeline.h>
 
+using namespace std::chrono_literals;
+
 namespace pixelfx::services {
 
 namespace {
-
-/// Live steps closer together than this are a drag.
-constexpr int kDragGapMs = 150;
-/// How long after the last request of a drag the full-size render starts.
-constexpr int kSettleMs = 120;
 
 struct Job
 {
@@ -66,7 +64,7 @@ RenderScheduler::RenderScheduler(QObject* parent)
     , m_settle(new QTimer(this))
 {
     m_settle->setSingleShot(true);
-    m_settle->setInterval(kSettleMs);
+    m_settle->setInterval(120ms);
     connect(m_settle, &QTimer::timeout, this, [this] {
         if (!m_draftShown && !m_draftRunning && !(m_pending && m_pendingDraft)) {
             return; // the newest picture is full size already
@@ -80,6 +78,12 @@ RenderScheduler::RenderScheduler(QObject* parent)
 }
 
 RenderScheduler::~RenderScheduler() = default;
+
+void RenderScheduler::setDragTiming(std::chrono::milliseconds gap, std::chrono::milliseconds settle)
+{
+    m_dragGap = gap;
+    m_settle->setInterval(settle);
+}
 
 void RenderScheduler::setSource(std::shared_ptr<const pfx::Image> source)
 {
@@ -96,7 +100,7 @@ void RenderScheduler::request(const pfx::Settings& settings, bool live)
     if (!m_source) {
         return;
     }
-    const bool dragging = live && m_sinceLive.isValid() && m_sinceLive.elapsed() < kDragGapMs;
+    const bool dragging = live && m_sinceLive.isValid() && m_sinceLive.durationElapsed() < m_dragGap;
     if (live) {
         m_sinceLive.restart();
     } else {

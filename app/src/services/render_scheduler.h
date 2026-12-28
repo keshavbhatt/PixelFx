@@ -6,6 +6,7 @@
 #include <QImage>
 #include <QObject>
 
+#include <chrono>
 #include <memory>
 #include <optional>
 #include <pfx/image.h>
@@ -33,6 +34,9 @@ public:
     /// Live steps in quick succession render from the source at half size, a quarter of the
     /// work, and the newest settings render at full size once the steps stop.
     void request(const pfx::Settings& settings, bool live = false);
+    /// Live steps closer together than `gap` are a drag; the full-size render starts `settle` after
+    /// the last one.
+    void setDragTiming(std::chrono::milliseconds gap, std::chrono::milliseconds settle);
     /// A render is running or waiting, or the newest picture is a half-size one still to be
     /// drawn at full size.
     [[nodiscard]] bool isBusy() const { return m_running || m_pending.has_value() || m_draftShown; }
@@ -58,6 +62,7 @@ private:
     bool m_draftRunning = false;
     /// Since the last live step; invalid after any other request.
     QElapsedTimer m_sinceLive;
+    std::chrono::milliseconds m_dragGap{150};
     class QTimer* m_settle;
     quint64 m_sourceGeneration = 0;
     bool m_running = false;
