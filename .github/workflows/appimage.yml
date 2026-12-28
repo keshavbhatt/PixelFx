@@ -193,7 +193,7 @@ jobs:
           done
           # What it does not bring must be on every desktop; this machine has more than that.
           everywhere='ld-linux-x86-64 libEGL libGL libGLdispatch libGLX libX11-xcb libX11 libc libcom_err libdl libdrm
-            libexpat libfontconfig libfreetype libgbm libgcc_s libgpg-error libm libpthread libresolv librt
+            libexpat libfontconfig libfreetype libgbm libgcc_s libgpg-error libm libmvec libpthread libresolv librt
             libstdc++ libwayland-client libwayland-cursor libwayland-egl libxcb-dri3 libxcb libz'
           find AppDir/usr -type f \( -name '*.so*' -o -perm -u+x \) -exec readelf -d {} + 2>/dev/null |
             sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p' | sort -u > needed.txt
@@ -211,15 +211,22 @@ jobs:
           "./$FILE" --version
           # A photo goes through every kind of file the bundle writes, and back.
           out="$RUNNER_TEMP/exported"
+          mkdir -p "$out"
           photo="$PWD/libs/pixelfx-core/tests/golden/exposure.png"
           for format in jxl webp tiff jpeg; do
             printf '{"format":"pixelfx","kind":"batch","version":7,"name":"check","body":{"stack":[],"output":{"format":"%s","folder":"%s","name":"%s","ifExists":"overwrite"}}}' \
               "$format" "$out" "$format-{name}" > "$RUNNER_TEMP/check.pfxbatch"
-            before=$(find "$out" -type f 2>/dev/null | wc -l)
+            before=$(find "$out" -type f | wc -l)
             "./$FILE" --profile check --batch "$RUNNER_TEMP/check.pfxbatch" "$photo"
             [ "$(find "$out" -type f | wc -l)" -gt "$before" ] || { echo "::error::no $format file written"; exit 1; }
             photo=$(find "$out" -type f -name "$format-*" -print -quit)
           done
+          # HEIC and AVIF are read; packaging/appimage holds the test image of the line above in both.
+          for photo_in in heic avif; do
+            "./$FILE" --profile check --batch "$RUNNER_TEMP/check.pfxbatch" "$PWD/packaging/appimage/check.$photo_in"
+          done
+          # x265 is GPL: it cannot be in an official build.
+          if [ -n "$(find AppDir -name 'libx265*' -print -quit)" ]; then echo "::error::x265 is in the bundle"; exit 1; fi
           # The window comes up and can be looked at.
           PIXELFX_DEBUG_OPEN="$photo" PIXELFX_DEBUG_GRAB="$PWD/window.png" timeout 90 "./$FILE" --profile check
           test -s window.png
