@@ -119,7 +119,7 @@ private Q_SLOTS:
                 store += line + u'\n';
             }
         }
-        QVERIFY(store.contains(u"PixelFx is a quick photo editor"_s)); // both were read
+        QVERIFY(store.contains(u"PixelFx is a photo editor"_s)); // both were read
         const QRegularExpressionMatch m = kForbidden.match(store);
         QVERIFY2(!m.hasMatch(), qPrintable(u"The store text mentions licensing: "_s + m.captured(0)));
     }

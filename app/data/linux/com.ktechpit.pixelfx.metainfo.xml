@@ -12,20 +12,60 @@
   </developer>
   <description>
     <p>
-      PixelFx is a quick photo editor for the Linux desktop. Make a photo better while you watch
-      it: one-click looks shown on your own photo, presets, every light and colour control you
-      expect, and batch editing of many photos at once.
+      PixelFx is a photo editor and image editor for quick, good-looking results: one-click
+      photo filters, hundreds of presets, every light and colour control photographers
+      expect, and batch photo editing for whole folders. Edit photos while you watch them
+      change, open RAW, HEIC and AVIF pictures, then crop, retouch, resize and convert
+      images. Your originals are never changed.
     </p>
+    <p>Photo filters and effects:</p>
     <ul>
-      <li>31 looks in colour, film and black and white, such as Vivid, Warm, Film, Golden hour, Teal and orange and Noir, each tile showing your own photo, with a strength slider. Bring your own .cube LUTs, or make your own look from steps.</li>
-      <li>Light, colour, curves, colour mixer, colour grading, detail, effects and optics, with a histogram and clipping warnings.</li>
-      <li>Presets: save the whole edit or only parts of it, apply them with one click, and bring your Lightroom and Camera Raw presets (.xmp).</li>
-      <li>Crop and rotate, straighten with a dial or a drawn line, fix leaning buildings, and square a page or a wall from its four corners.</li>
-      <li>Heal blemishes, dust and small objects with a spot or a brush.</li>
-      <li>Camera RAW, HEIC, AVIF and JPEG XL photos, with lens corrections from the Lensfun database.</li>
-      <li>Batch: process whole folders with a preset, a size, a watermark and a format, in the background.</li>
-      <li>Export to JPEG, PNG, TIFF, WebP and more, with sizes for the web and for print, and an optional watermark.</li>
-      <li>Your edits are kept for every photo, and the original file is never changed.</li>
+      <li><em>31 photo filters</em> in colour, film and black and white, such as Vivid, Golden hour, Vintage, Teal and orange and Noir, each shown on your own photo</li>
+      <li><em>Photo effects</em> with a strength slider: vignette, film grain and fade</li>
+      <li><em>LUTs:</em> use your .cube LUT and HaldCLUT files, make your own look from steps, and save it as a .cube LUT</li>
+    </ul>
+    <p>Photo presets, and your Lightroom presets:</p>
+    <ul>
+      <li><em>More than 400 photo presets:</em> film emulation, black and white, vintage, cinematic, portrait, landscape and more</li>
+      <li><em>Lightroom presets</em> and Camera Raw presets (.xmp) open too, with a list of anything left out</li>
+      <li><em>Save your own presets</em> from the whole edit or only the parts you choose</li>
+    </ul>
+    <p>Light, colour and color grading:</p>
+    <ul>
+      <li><em>Exposure and contrast,</em> highlights, shadows, whites and blacks, or one-click auto enhance</li>
+      <li><em>White balance,</em> vibrance, saturation, and a colour mixer with a picker that works on the photo</li>
+      <li><em>Curves and color grading</em> for shadows, midtones and highlights, with a live histogram</li>
+      <li><em>Sharpen and denoise:</em> clarity, texture, sharpening, noise reduction and dehaze</li>
+      <li><em>Lens correction</em> from the Lensfun database</li>
+    </ul>
+    <p>Crop, straighten and retouch photos:</p>
+    <ul>
+      <li><em>Crop image,</em> rotate and flip, with ratios for Instagram, stories and print</li>
+      <li><em>Straighten</em> with a dial or a drawn level line, and correct the perspective of leaning buildings</li>
+      <li><em>Photo retouch:</em> heal blemishes, dust and small objects with a spot or a brush</li>
+    </ul>
+    <p>Batch photo editor and image converter:</p>
+    <ul>
+      <li><em>Batch edit</em> whole folders with presets, filters, a size, a watermark and a format, in the background</li>
+      <li><em>Resize images</em> for the web, email or print: a batch resize and image resizer for whole folders</li>
+      <li><em>Convert images:</em> HEIC to JPG, RAW to JPG or AVIF to PNG, and to WebP, TIFF and JPEG XL</li>
+      <li><em>Compress photos</em> to smaller files, with the space saved for each one</li>
+      <li><em>Batch rename</em> with the name, the date and the camera</li>
+    </ul>
+    <p>RAW editor for camera photos:</p>
+    <ul>
+      <li><em>RAW photo files</em> from Canon, Nikon, Sony, Fujifilm and other cameras, developed in the same window</li>
+      <li><em>Colour profiles:</em> sRGB, Display P3 and Adobe RGB, with 16-bit PNG and TIFF</li>
+    </ul>
+    <p>Export, watermark and metadata:</p>
+    <ul>
+      <li><em>Add watermark</em> text or your own logo, and see the file size before you save</li>
+      <li><em>Remove metadata,</em> or keep the camera details and copyright and leave out only the location</li>
+    </ul>
+    <p>Compare and undo:</p>
+    <ul>
+      <li><em>Before and after</em> with a divider you drag, or side by side</li>
+      <li><em>Non-destructive photo editing:</em> history, named snapshots, and edits remembered for every photo</li>
     </ul>
   </description>
   <launchable type="desktop-id">com.ktechpit.pixelfx.desktop</launchable>
@@ -52,9 +92,11 @@
       <image type="source" width="2308" height="1716">https://raw.githubusercontent.com/keshavbhatt/PixelFx/72c9e93504fd43745864e26906abf0602f03374f/packaging/screenshots/flathub/5-presets.png</image>
     </screenshot>
   </screenshots>
-  <url type="homepage">https://github.com/keshavbhatt/PixelFx</url>
+  <url type="homepage">https://ktechpit.com/USS/public/product.php?slug=pixelfx</url>
   <url type="bugtracker">https://github.com/keshavbhatt/PixelFx/issues</url>
   <url type="help">https://github.com/keshavbhatt/PixelFx/wiki</url>
+  <url type="donation">https://www.paypal.com/paypalme/keshavnrj/11</url>
+  <url type="contact">https://ktechpit.com/USS/public/contact.php</url>
   <url type="vcs-browser">https://github.com/keshavbhatt/PixelFx</url>
   <branding>
     <color type="primary" scheme_preference="light">#99c1f1</color>
@@ -92,6 +134,17 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="2.0.5" date="2026-12-28" type="stable">
+      <description>
+        <p>Exporting a photo with its camera details no longer closes PixelFx.</p>
+        <ul>
+          <li>Export and Batch: some photos closed PixelFx when Keep camera details and copyright was on.</li>
+          <li>Make files smaller: photos with a large embedded preview could close PixelFx.</li>
+          <li>Lightroom and Camera Raw presets with very long values open.</li>
+          <li>A crash while a photo is opened, edited or exported is noticed at the next start, so you can report it.</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.0.4" date="2026-11-17" type="stable">
       <description>
         <p>Export can save next to the photo again: Save to lists Next to the photo, Pictures › PixelFx, the last folder you chose, and Choose a folder.</p>

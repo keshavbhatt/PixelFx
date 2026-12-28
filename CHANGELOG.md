@@ -3,6 +3,24 @@
 All notable changes to PixelFx. The format follows Keep a Changelog; the What's new sheet shows
 the section of the running version.
 
+## [2.0.5] - 2026-12-28
+
+Exporting a photo with its camera details no longer closes PixelFx.
+
+### Added
+
+- **AppImage:** PixelFx comes as one file that runs without installing anything, on x86_64
+  distributions from 2022 on (#5).
+
+### Fixed
+
+- **Export and Batch:** some photos closed PixelFx when Keep camera details and copyright was on.
+  They are saved now, with their details, and without the location unless you keep it (#6).
+- **Make files smaller:** photos with a large embedded preview could close PixelFx.
+- **Lightroom and Camera Raw presets:** presets with very long values open.
+- **Crash reports:** a crash while a photo is opened, edited or exported is noticed at the next
+  start, so you can report it.
+
 ## [2.0.4] - 2026-11-17
 
 Save exports next to the photo again.

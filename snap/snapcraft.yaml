@@ -14,71 +14,57 @@ compression: lzo
 title: PixelFx
 summary: Photo editor, filters and presets
 description: |
-  PixelFx is a fast, friendly photo editor for the Linux desktop. Make every photo better while you watch: pick a look and see it on your own photo, fine-tune light and colour with the controls photographers expect, and finish a whole folder of photos in one go. Your originals are never changed.
+  PixelFx is a photo editor and image editor for quick, good-looking results: one-click photo filters, hundreds of presets, every light and colour control photographers expect, and batch photo editing for whole folders. Edit photos while you watch them change, open RAW, HEIC and AVIF pictures, then crop, retouch, resize and convert images. Your originals are never changed.
 
-  **Looks: one click, shown on your own photo**
+  **Photo filters and effects:**
 
-  * **31 built-in looks** in colour, film and black and white, such as Vivid, Warm, Cool, Film, Faded, Golden hour, Teal and orange and Noir, each tile previewing your photo.
-  * **A strength slider** for every look, live while you drag.
-  * **Make your own looks** from steps, or bring your **.cube and HaldCLUT LUTs**. Export a look to share it, or bake it to a .cube.
+  * **31 photo filters** in colour, film and black and white, such as Vivid, Golden hour, Vintage, Teal and orange and Noir, each shown on your own photo.
+  * **Photo effects** with a strength slider: vignette, film grain and fade.
+  * **LUTs:** use your .cube LUT and HaldCLUT files, make your own look from steps, and save it as a .cube LUT.
 
-  **Presets: hundreds ready to go**
+  **Photo presets, and your Lightroom presets:**
 
-  * **More than 400 built-in presets** in 12 categories: film, black and white, cinematic, portrait, landscape, seasons, places, vintage and more.
-  * **Preview by resting** on a preset, with an amount from 0 to 200, favourites and recent ones.
-  * **Bring your Lightroom and Camera Raw presets** (.xmp), with a list of anything left out.
-  * **Save your own** from the whole edit or only the parts you choose.
+  * **More than 400 photo presets:** film emulation, black and white, vintage, cinematic, portrait, landscape and more.
+  * **Lightroom presets** and Camera Raw presets (.xmp) open too, with a list of anything left out.
+  * **Save your own presets** from the whole edit or only the parts you choose.
 
-  **Every control you expect**
+  **Light, colour and color grading:**
 
-  * **Light:** exposure, contrast, highlights, shadows, whites and blacks, plus **one-click Auto**.
-  * **Colour:** white balance (as shot, auto, picker, temperature and tint), vibrance and saturation.
-  * **Colour mixer** for eight colour bands, with a picker that adjusts the colour you click on the photo.
-  * **Curves**, **colour grading**, **detail** (clarity, texture, sharpening, noise reduction, dehaze) and **effects** (vignette, grain, fade).
-  * **Lens corrections** from the Lensfun database.
-  * **Live histogram** with clipping warnings.
+  * **Exposure and contrast,** highlights, shadows, whites and blacks, or one-click auto enhance.
+  * **White balance,** vibrance, saturation, and a colour mixer with a picker that works on the photo.
+  * **Curves and color grading** for shadows, midtones and highlights, with a live histogram.
+  * **Sharpen and denoise:** clarity, texture, sharpening, noise reduction and dehaze.
+  * **Lens correction** from the Lensfun database.
 
-  **Crop, straighten and fix**
+  **Crop, straighten and retouch photos:**
 
-  * **Crop** with common ratios, rotate and flip.
-  * **Straighten** with a dial or a drawn level line.
-  * **Fix leaning buildings**, or square a page or a wall from its **four corners**.
-  * **Heal** blemishes, dust and small objects with a spot or a brush.
+  * **Crop image,** rotate and flip, with ratios for Instagram, stories and print.
+  * **Straighten** with a dial or a drawn level line, and correct the perspective of leaning buildings.
+  * **Photo retouch:** heal blemishes, dust and small objects with a spot or a brush.
 
-  **Compare and undo with confidence**
+  **Batch photo editor and image converter:**
 
-  * **Before and after** with a draggable divider, side by side, or hold Space for the original.
-  * **Undo, history and named snapshots** for every photo.
-  * **Copy and paste settings** across many photos at once.
-  * **Non-destructive:** edits are remembered for every photo, even after renames and moves.
+  * **Batch edit** whole folders with presets, filters, a size, a watermark and a format, in the background.
+  * **Resize images** for the web, email or print: a batch resize and image resizer for whole folders.
+  * **Convert images:** HEIC to JPG, RAW to JPG or AVIF to PNG, and to WebP, TIFF and JPEG XL.
+  * **Compress photos** to smaller files, with the space saved for each one.
+  * **Batch rename** with the name, the date and the camera.
 
-  **Batch: many photos at once**
+  **RAW editor for camera photos:**
 
-  * **Process whole folders** with stacked presets and looks, Auto, a size, a watermark and a format, in the background.
-  * **Convert and resize only**, for jobs like HEIC to JPEG or shrinking photos for email.
-  * **Make files smaller** with a report of the space saved for each photo.
-  * **Rename with tokens** such as {name}, {date} and {camera}, with a live preview.
-  * **Pause, stop and retry**, and a notification when a batch finishes.
-  * **Save batch recipes** and run them again, even from the command line.
+  * **RAW photo files** from Canon, Nikon, Sony, Fujifilm and other cameras, developed in the same window.
+  * **Colour profiles:** sRGB, Display P3 and Adobe RGB, with 16-bit PNG and TIFF.
 
-  **Export the way you need**
+  **Export, watermark and metadata:**
 
-  * **JPEG, PNG, TIFF, WebP, JPEG XL and more**, with quality and 16-bit options.
-  * **Size presets** for Instagram, stories, the web and print, with output sharpening.
-  * **Colour spaces:** sRGB, Display P3 and Adobe RGB.
-  * **Keep or strip metadata**, with location removed by default.
-  * **Watermark** with text or a logo, and an estimated file size before you save.
+  * **Add watermark** text or your own logo, and see the file size before you save.
+  * **Remove metadata,** or keep the camera details and copyright and leave out only the location.
 
-  **Opens what you shoot**
+  **Compare and undo:**
 
-  * **Camera RAW, HEIC, AVIF, JPEG XL**, JPEG, PNG, TIFF and WebP, with embedded colour profiles honoured.
-  * **Drag and drop** photos and folders, or paste an image from the clipboard.
+  * **Before and after** with a divider you drag, or side by side.
+  * **Non-destructive photo editing:** history, named snapshots, and edits remembered for every photo.
 
-  **Made for the desktop**
-
-  * **Dark, light or follow the system** theme.
-  * **Full screen** and a distraction-free view.
-  * **Keyboard shortcuts** for everything, listed with F1.
 website: https://ktechpit.com/USS/public/product.php?slug=pixelfx
 issues: https://github.com/keshavbhatt/PixelFx/issues
 contact: mailto:connect@ktechpit.com

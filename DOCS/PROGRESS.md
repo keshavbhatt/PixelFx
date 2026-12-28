@@ -98,6 +98,26 @@ Decisions the work stopped at; everything else went ahead within the approved mo
 
 ## Sessions (newest first)
 
+### 2026-12-28 (PixelFx 2.0.5 prepared: issues #5, #6; likely #8, #9)
+
+- Issue #6: exporting with the metadata kept crashed. `xmpWithoutLocation` ran `std::regex` over
+  the XMP; libstdc++'s matcher calls itself for every character, so a run of padding or a long GPS
+  property overflowed the worker's stack. Reproduced with the shipped 2.0.4 snap binary (30,000
+  spaces crash it, 16,000 do not). `recipe/xmp_scan` now finds properties in loops; the location,
+  the embedded thumbnails and the Lightroom importer use it, and `std::regex` is gone from the
+  library. The other two patterns overflow with GCC 12 at 30,000 to 50,000 characters, but not with
+  GCC 16: a local build does not show what the snap's compiler does.
+- Issues #8 and #9 (one person: export closes the app) are likely the same. Their reports have no
+  crash stack, because the handlers' own stack was on the main thread only;
+  `crash::coverThisThread` gives one to the threads that open, render and write photos.
+- Checked: 42 generated photos (camera makes, formats in and out, XMP up to 60,000 bytes) export;
+  no location left; the XMP kept is the same bytes as 2.0.4's wherever 2.0.4 did not crash.
+- AppImage (issue #5): `.github/workflows/appimage.yml`, x86_64, official Qt and the image
+  libraries through vcpkg at the pinned versions. On a tag it also makes the GitHub release, the
+  first of this repository. No ARM build yet.
+- The metainfo has the extended description and the donation and contact links; the snap's text
+  follows it. The module licence names PixelFx.
+
 ### 2026-11-17 (PixelFx 2.0.4, issue #4)
 
 - GitHub issue #4 (2.0.2 snap): Export had no way back to "Next to the photo" once a folder was

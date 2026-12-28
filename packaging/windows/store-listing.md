@@ -81,7 +81,7 @@ PixelFx is open source (GPL-3.0-or-later): https://github.com/keshavbhatt/PixelF
 
 ## What's new in this version
 
-Discover more apps by the developer of PixelFx from About and the main menu. What's new opens at a useful size and can be resized.
+Exporting a photo with its camera details no longer closes PixelFx. Make files smaller and Lightroom presets with very long values are fixed too.
 
 ## Product features (up to 20, each up to 200 characters)
 
