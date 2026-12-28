@@ -69,7 +69,7 @@ for module_pin in libjpeg:$JPEG_VERSION libpng16:$PNG_VERSION libtiff-4:$TIFF_VE
 done
 
 # Any change to a pin (or to this stamp's format) rebuilds the whole prefix.
-STAMP="deps-2 vips-$VIPS_VERSION hwy-$HWY_VERSION jxl-$JXL_VERSION dav1d-$DAV1D_VERSION"
+STAMP="deps-3 vips-$VIPS_VERSION hwy-$HWY_VERSION jxl-$JXL_VERSION dav1d-$DAV1D_VERSION"
 STAMP="$STAMP de265-$DE265_VERSION heif-$HEIF_VERSION raw-$RAW_VERSION lensfun-$LENSFUN_VERSION"
 if [ "$(cat "$PREFIX/.deps-stamp" 2>/dev/null)" = "$STAMP" ]; then
     exit 0
@@ -182,11 +182,14 @@ cmake_build "$WORK/src/libheif-$HEIF_VERSION" -DBUILD_SHARED_LIBS=ON \
     -DWITH_EXAMPLES=OFF -DWITH_EXAMPLE_HEIF_THUMB=OFF -DWITH_EXAMPLE_HEIF_VIEW=OFF \
     -DWITH_GDK_PIXBUF=OFF -DBUILD_DOCUMENTATION=OFF
 
-# LibRaw (camera RAW), with the SDK's libjpeg (lossy DNG), zlib (deflate DNG) and lcms2. No
-# OpenMP (it would pull in the host compiler's libgomp) and no sample programs.
+# LibRaw (camera RAW), with the SDK's libjpeg (lossy DNG), zlib (deflate DNG) and lcms2: static,
+# linked into libvips with its symbols hidden. KDE's runtime has a Qt picture plugin (kimg_raw)
+# built for another LibRaw; with ours visible, the plugin's calls end up here, in a class of
+# another size, and memory is overwritten. No OpenMP (it would pull in the host compiler's
+# libgomp) and no sample programs.
 raw_src="$WORK/src/LibRaw-$RAW_VERSION"
 (cd "$raw_src" && ./configure --prefix="$PREFIX" --libdir="$PREFIX/lib" \
-    --disable-static --disable-openmp --disable-examples \
+    --enable-static --disable-shared --with-pic --disable-openmp --disable-examples \
     --enable-jpeg --enable-zlib --enable-lcms >/dev/null)
 make -C "$raw_src" -j"$(nproc)" >/dev/null
 make -C "$raw_src" install >/dev/null
@@ -199,7 +202,7 @@ cmake_build "$WORK/src/lensfun-$LENSFUN_VERSION" -DBUILD_TESTS=OFF -DBUILD_LENST
 # libvips: the formats and colour management PixelFx needs; everything else off so nothing from
 # the host leaks in.
 rm -rf "$WORK/build"
-"${MESON[@]}" setup "$WORK/build" "$WORK/src/vips-$VIPS_VERSION" \
+LDFLAGS="${LDFLAGS:-} -Wl,--exclude-libs,libraw_r.a" "${MESON[@]}" setup "$WORK/build" "$WORK/src/vips-$VIPS_VERSION" \
     --prefix="$PREFIX" --libdir=lib --buildtype=release \
     -Dauto_features=disabled -Ddeprecated=false -Dexamples=false -Dcplusplus=true \
     -Dmodules=disabled -Dintrospection=disabled -Ddocs=false -Dcpp-docs=false -Dvapi=false \

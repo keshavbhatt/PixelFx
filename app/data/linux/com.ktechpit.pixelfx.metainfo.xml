@@ -141,6 +141,7 @@
           <li>Export and Batch: some photos closed PixelFx when Keep camera details and copyright was on.</li>
           <li>Make files smaller: photos with a large embedded preview could close PixelFx.</li>
           <li>Lightroom and Camera Raw presets with very long values open.</li>
+          <li>More apps by the developer: loading the pictures of the list could close PixelFx.</li>
           <li>A crash while a photo is opened, edited or exported is noticed at the next start, so you can report it.</li>
         </ul>
       </description>

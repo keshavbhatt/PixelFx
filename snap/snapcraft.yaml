@@ -136,7 +136,7 @@ parts:
       - -usr/lib/pkgconfig
       - -usr/lib/cmake
       - -usr/lib/*.a
-      - -usr/lib/libraw.so* # libvips links the thread-safe libraw_r
+      - -usr/lib/*.la
       - -usr/bin/vips*
       - -usr/bin/heif-*
       - -usr/bin/*raw*

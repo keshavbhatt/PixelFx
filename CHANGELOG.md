@@ -18,6 +18,7 @@ Exporting a photo with its camera details no longer closes PixelFx.
   They are saved now, with their details, and without the location unless you keep it (#6).
 - **Make files smaller:** photos with a large embedded preview could close PixelFx.
 - **Lightroom and Camera Raw presets:** presets with very long values open.
+- **More apps by the developer:** loading the pictures of the list could close PixelFx.
 - **Crash reports:** a crash while a photo is opened, edited or exported is noticed at the next
   start, so you can report it.
 

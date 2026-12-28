@@ -120,6 +120,12 @@ Decisions the work stopped at; everything else went ahead within the approved mo
   builds libheif as `scripts/build-deps.sh` does, for Windows, macOS and the AppImage.
 - The AppImage tried on Arch and in a bare Ubuntu 24.04 container: HEIC, AVIF and the photos that
   crashed 2.0.4 are exported. A version tag's snap now goes to edge as well as stable.
+- The owner's try on edge crashed after a good export: the More apps list loads its icons through
+  Qt, which asks every picture plugin, and the KDE runtime's `kimg_raw` (built for libraw.so.23)
+  ran against the snap's libraw_r.so.25, whose class is 1,192 bytes larger. 2.0.4 has the same
+  libraries. LibRaw is now static inside libvips with its symbols hidden. `tst_image_plugins` loads
+  pictures with KDE's plugins on the path (it crashes or hangs on the old libraries); five camera
+  RAWs decode to the same pixels as before. The Flathub manifest has the same clash to check.
 - The metainfo has the extended description and the donation and contact links; the snap's text
   follows it. The module licence names PixelFx.
 
