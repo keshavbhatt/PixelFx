@@ -28,6 +28,7 @@ qrc_*
 *.snap
 *.deb
 *.AppImage
+/dist/appimage/
 *.flatpak
 *.exe
 *.msi

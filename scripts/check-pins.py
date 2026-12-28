@@ -2,7 +2,7 @@
 """Fails when a build file names another version than scripts/deps-pins.sh (ADR-015).
 
 Every build ships the same libraries: dev builds, Linux CI and the snap read the pins through
-scripts/build-deps.sh; Windows and macOS build them through vcpkg.json and the ports in
+scripts/build-deps.sh; Windows, macOS and the AppImage build them through vcpkg.json and the ports in
 packaging/vcpkg/ports, and CI installs Qt at QT_VERSION. This checks those files say the same.
 
     python3 scripts/check-pins.py
@@ -36,10 +36,11 @@ def main():
     p = pins()
     problems = []
 
-    ci = (ROOT / ".github/workflows/ci.yml").read_text()
-    m = re.search(r'QT_VERSION:\s*"([^"]+)"', ci)
-    if not m or m.group(1) != p["QT_VERSION"]:
-        problems.append(f"ci.yml installs Qt {m.group(1) if m else '?'}, the pins say {p['QT_VERSION']}")
+    for workflow in ("ci.yml", "appimage.yml"):
+        text = (ROOT / ".github/workflows" / workflow).read_text()
+        m = re.search(r'QT_VERSION:\s*"([^"]+)"', text)
+        if not m or m.group(1) != p["QT_VERSION"]:
+            problems.append(f"{workflow} installs Qt {m.group(1) if m else '?'}, the pins say {p['QT_VERSION']}")
 
     # The snap builds through scripts/build-deps.sh; a source of its own would be a second pin.
     snap = (ROOT / "snap/snapcraft.yaml").read_text()
