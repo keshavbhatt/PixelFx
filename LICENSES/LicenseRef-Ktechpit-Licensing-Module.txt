@@ -3,15 +3,15 @@ Ktechpit Licensing Module License, version 1.0
 Copyright (c) 2026 Keshav Bhatt (Ktechpit). All rights reserved.
 
 This licence covers the files it is applied to (the "Module"): the account, licence,
-evaluation-period and download-allowance code of Playlist Downloader, listed in
-LICENSING.md and REUSE.toml in the same repository. The rest of Playlist Downloader is
+evaluation-period and allowance code of PixelFx, listed in
+LICENSING.md and REUSE.toml in the same repository. The rest of PixelFx is
 licensed under the GNU General Public License, version 3 or later, as described in
 LICENSING.md; this Module is not part of that GPL-licensed work.
 
 1. What you may do
 
    a. Read the Module and study how it works.
-   b. Build the Module, unmodified, as part of Playlist Downloader from this repository
+   b. Build the Module, unmodified, as part of PixelFx from this repository
       for your own personal use, including to develop and test contributions.
    c. Send changes to the Module to its author for inclusion; the author decides.
 
@@ -31,14 +31,14 @@ LICENSING.md; this Module is not part of that GPL-licensed work.
 3. Combination with the GPL-licensed program
 
    Ktechpit grants an additional permission under section 7 of the GNU General Public
-   License, version 3, for Playlist Downloader to be combined with this Module and the
+   License, version 3, for PixelFx to be combined with this Module and the
    combination to be conveyed, provided the Module is unmodified and the combination is
    an official build published by Ktechpit. Anyone else who conveys a work under the GPL
-   derived from Playlist Downloader must leave the Module out (see LICENSING.md).
+   derived from PixelFx must leave the Module out (see LICENSING.md).
 
 4. No other rights
 
-   No trademark, patent or other rights are granted. "Playlist Downloader" and
+   No trademark, patent or other rights are granted. "PixelFx" and
    "Ktechpit" are names of Ktechpit.
 
 5. Warranty and liability

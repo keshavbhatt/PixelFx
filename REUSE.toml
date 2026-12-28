@@ -17,7 +17,7 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Keshav Bhatt (Ktechpit)"
 SPDX-License-Identifier = "Apache-2.0"
 
-# The licensing module (reserved paths).
+# The licensing module.
 [[annotations]]
 path = [
     "app/src/modules/AccountAndLicense/**",

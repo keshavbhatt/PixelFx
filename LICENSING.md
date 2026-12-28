@@ -28,8 +28,7 @@ else must not contain the Module.
 The account and licence code is not part of the GPL-licensed work. It is source-available under
 the Ktechpit Licensing Module License (`LICENSES/LicenseRef-Ktechpit-Licensing-Module.txt`): you
 may read it and build it unmodified for your own use, and you may not modify it, bypass it,
-redistribute it or use its endpoints in other software. These paths (reserved; the module
-arrives with a later milestone):
+redistribute it or use its endpoints in other software. These paths:
 
 - `app/src/modules/AccountAndLicense/`
 - `app/src/core/licensing/`
