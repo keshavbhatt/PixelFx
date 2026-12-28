@@ -153,3 +153,30 @@ TEST_CASE("xmp import: profiles map to black and white or vivid; unknown profile
     REQUIRE(creative.ok());
     CHECK(creative.value().skipped == std::vector<std::string>{"Profile: Artistic 03"});
 }
+
+TEST_CASE("xmp import: values of any length are read")
+{
+    // Lightroom profiles carry their tables as text of megabytes.
+    const std::string table(2'000'000, 'x');
+    const std::string look = "<crs:Look>\n <rdf:Description crs:Table_1=\"" + table +
+                             "\" crs:Name=\"Adobe Vivid\"><crs:Parameters>" + table +
+                             "</crs:Parameters></rdf:Description></crs:Look>";
+    const auto r = pfx::importXmpPreset(
+        "<rdf:Description crs:Exposure2012 = \"+0.35\"><crs:Contrast2012>+18</crs:Contrast2012>" + look +
+        "<crs:Name>\n<rdf:Alt>\n<rdf:li xml:lang=\"x-default\">Long</rdf:li>\n</rdf:Alt>\n</crs:Name>" +
+        std::string(2'000'000, ' ') + "</rdf:Description>");
+    REQUIRE(r.ok());
+    CHECK(r.value().document.name == "Long");
+    CHECK(r.value().document.settings.number("light.exposure", 0) == doctest::Approx(0.35));
+    CHECK(r.value().document.settings.number("light.contrast", 0) == doctest::Approx(18));
+    CHECK(r.value().document.settings.text("color.profile", "") == "vivid");
+}
+
+TEST_CASE("xmp import: an element closed at once has no value")
+{
+    const auto r =
+        pfx::importXmpPreset(R"(<rdf:Description crs:Exposure2012='+0.35'><crs:Mystery/></rdf:Description>)");
+    REQUIRE(r.ok());
+    CHECK(r.value().document.settings.number("light.exposure", 0) == doctest::Approx(0.35));
+    CHECK(r.value().skipped.empty());
+}

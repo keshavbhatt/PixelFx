@@ -7,6 +7,8 @@
 #include <doctest/doctest.h>
 #include <fstream>
 #include <lcms2.h>
+#include <string>
+#include <thread>
 #include <vips/vips8>
 
 TEST_CASE("JPEG, PNG, TIFF and WebP save and load back close to the original")
@@ -472,6 +474,54 @@ TEST_CASE("location is removed from XMP, the rest kept")
     const std::string text(out.xmp.begin(), out.xmp.end());
     CHECK(text.find("GPS") == std::string::npos);
     CHECK(text.find("dc:creator=\"Me\"") != std::string::npos);
+    CHECK(text.find("<dc:rights>Mine</dc:rights>") != std::string::npos);
+}
+
+TEST_CASE("location is removed from XMP of any size, on a worker thread's stack")
+{
+    // Editors pad packets with spaces, and some properties are long: neither may cost stack.
+    const std::string open = R"(<rdf:Description dc:creator="Me")";
+    const std::string kept = "<dc:rights>Mine</dc:rights></rdf:Description>" + std::string(2'000'000, ' ') +
+                             "<?xpacket end=\"w\"?>";
+    const std::string xmp = open + " exif:GPSAreaInformation='" + std::string(2'000'000, 'b') +
+                            "'><exif:GPSTrack><rdf:Seq>" + std::string(2'000'000, 'a') +
+                            "</rdf:Seq></exif:GPSTrack >" + kept;
+    pfx::Metadata m;
+    m.xmp.assign(xmp.begin(), xmp.end());
+    pfx::Metadata out;
+    std::thread([&] { out = pfx::withoutLocation(m); }).join();
+    const bool same = std::string(out.xmp.begin(), out.xmp.end()) == open + ">" + kept;
+    CHECK(same); // not the texts: a failure would print megabytes
+}
+
+TEST_CASE("malformed location properties in XMP are left as they are")
+{
+    for (const char* xmp :
+         {"", "exif:GPS", " exif:GPSLatitude", " exif:GPSLatitude=", " exif:GPSLatitude=\"51",
+          "<exif:GPSLatitude", "<exif:GPSLatitude>51", "<exif:GPSLatitude>51</exif:GPSLatitude",
+          "<exif:GPSLatitude>51</exif:GPSLongitude>", "</exif:GPSLatitude>", "<exif:>x</exif:>"}) {
+        CAPTURE(xmp);
+        const std::string text = xmp;
+        pfx::Metadata m;
+        m.xmp.assign(text.begin(), text.end());
+        const pfx::Metadata out = pfx::withoutLocation(m);
+        CHECK(std::string(out.xmp.begin(), out.xmp.end()) == text);
+    }
+}
+
+TEST_CASE("a photo with a long XMP packet is saved with its metadata")
+{
+    const fixtures::TempDir dir;
+    const std::string xmp = R"(<x:xmpmeta xmlns:x="adobe:ns:meta/"><dc:rights>Mine</dc:rights></x:xmpmeta>)" +
+                            std::string(50'000, ' ');
+    pfx::Metadata m;
+    m.xmp.assign(xmp.begin(), xmp.end());
+    pfx::SaveOptions options;
+    options.keepLocation = false;
+    REQUIRE(pfx::save(fixtures::flat(0.4F, 0.4F, 0.4F, 16, 16), dir.path() / "long.jpg", options, &m).ok());
+    const auto back = pfx::load(dir.path() / "long.jpg");
+    REQUIRE(back.ok());
+    const std::string text(back.value().metadata.xmp.begin(), back.value().metadata.xmp.end());
     CHECK(text.find("<dc:rights>Mine</dc:rights>") != std::string::npos);
 }
 

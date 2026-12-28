@@ -188,6 +188,20 @@ TEST_CASE("JPEG lossless: identical pixels, no larger, location and previews rem
     CHECK(!pfx::compress(Bytes{0xFF, 0xD8, 0xFF, 0xE0, 0, 4}, "broken.jpg"));
 }
 
+TEST_CASE("XMP thumbnails are removed whatever their size")
+{
+    for (const std::string prefix : {"xmp", "xap"}) {
+        CAPTURE(prefix);
+        const std::string xmp = "<rdf:Description><" + prefix + ":Thumbnails><rdf:Alt>" +
+                                std::string(2'000'000, 'A') + "</rdf:Alt></" + prefix +
+                                ":Thumbnails><dc:rights>Mine</dc:rights></rdf:Description>";
+        const auto out = pfx::detail::xmpWithoutExtras({xmp.begin(), xmp.end()});
+        const bool gone = std::string(out.begin(), out.end()) ==
+                          "<rdf:Description><dc:rights>Mine</dc:rights></rdf:Description>";
+        CHECK(gone); // not the texts: a failure would print megabytes
+    }
+}
+
 TEST_CASE("PNG lossless: identical pixels in the smallest form, colour chunks kept")
 {
     const Bytes original = encode(sceneImage(), ".png", vips::VImage::option()->set("compression", 1));

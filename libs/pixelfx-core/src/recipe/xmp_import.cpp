@@ -1,21 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
-// Lightroom / Camera Raw presets: the crs: settings of an XMP packet, read with a few regular
-// expressions (no XML library: the packets are small and regular, and anything unexpected is
-// simply not mapped).
+// Lightroom / Camera Raw presets: the crs: settings of an XMP packet, found by scanning for them
+// (no XML library: the packets are regular, and anything unexpected is simply not mapped).
 #include "pfx/xmp_import.h"
+
+#include "recipe/xmp_scan.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <fstream>
 #include <map>
-#include <regex>
 #include <set>
 #include <sstream>
 
 namespace pfx {
 
 namespace {
+
+constexpr std::string_view kCrs = "crs:";
+constexpr std::string_view kRdf = "rdf:";
 
 std::optional<double> number(const std::string& text)
 {
@@ -36,36 +39,55 @@ std::optional<double> number(const std::string& text)
 std::map<std::string, std::string> scalars(const std::string& text)
 {
     std::map<std::string, std::string> out;
-    static const std::regex kAttribute(R"re(crs:([A-Za-z0-9]+)\s*=\s*"([^"]*)")re");
-    for (auto it = std::sregex_iterator(text.begin(), text.end(), kAttribute); it != std::sregex_iterator();
-         ++it) {
-        out[(*it)[1].str()] = (*it)[2].str();
+    std::size_t from = 0;
+    while (const auto a = detail::nextXmpAttribute(text, kCrs, from)) {
+        out[std::string(a->name)] = std::string(a->value);
+        from = a->end;
     }
-    static const std::regex kElement(R"(<crs:([A-Za-z0-9]+)>([^<]*)</crs:\1>)");
-    for (auto it = std::sregex_iterator(text.begin(), text.end(), kElement); it != std::sregex_iterator();
-         ++it) {
-        out[(*it)[1].str()] = (*it)[2].str();
+    from = 0;
+    while (const auto e = detail::nextXmpElement(text, kCrs, from)) {
+        from = e->begin + 1; // one with elements inside is looked into
+        if (!e->selfClosed && e->attributes.empty() && e->body.find('<') == std::string_view::npos) {
+            out[std::string(e->name)] = std::string(e->body);
+            from = e->end;
+        }
     }
     return out;
 }
 
-// <crs:Key><rdf:Seq><rdf:li>a</rdf:li>...</rdf:Seq></crs:Key>, and the first rdf:li of an
-// rdf:Alt (names).
+// The items of an rdf:Seq, rdf:Alt or rdf:Bag that is all `body` holds; nothing otherwise.
+std::optional<std::vector<std::string>> listItems(std::string_view body)
+{
+    const std::string_view list = detail::trimXmp(body);
+    const auto holder = detail::nextXmpElement(list, kRdf, 0);
+    if (!holder || holder->begin != 0 || holder->end != list.size() ||
+        (holder->name != "Seq" && holder->name != "Alt" && holder->name != "Bag")) {
+        return std::nullopt;
+    }
+    std::vector<std::string> items;
+    std::size_t from = 0;
+    while (const auto li = detail::nextXmpElement(holder->body, kRdf, from)) {
+        from = li->begin + 1;
+        if (li->name == "li" && li->body.find('<') == std::string_view::npos) {
+            items.emplace_back(li->body);
+            from = li->end;
+        }
+    }
+    return items;
+}
+
+// <crs:Key><rdf:Seq><rdf:li>a</rdf:li>...</rdf:Seq></crs:Key>, and the rdf:li of an rdf:Alt
+// (names).
 std::map<std::string, std::vector<std::string>> lists(const std::string& text)
 {
     std::map<std::string, std::vector<std::string>> out;
-    static const std::regex kList(
-        R"(<crs:([A-Za-z0-9]+)>\s*<rdf:(?:Seq|Alt|Bag)>([\s\S]*?)</rdf:(?:Seq|Alt|Bag)>\s*</crs:\1>)");
-    static const std::regex kItem(R"(<rdf:li[^>]*>([^<]*)</rdf:li>)");
-    for (auto it = std::sregex_iterator(text.begin(), text.end(), kList); it != std::sregex_iterator();
-         ++it) {
-        std::vector<std::string> items;
-        const std::string body = (*it)[2].str();
-        for (auto li = std::sregex_iterator(body.begin(), body.end(), kItem); li != std::sregex_iterator();
-             ++li) {
-            items.push_back((*li)[1].str());
+    std::size_t from = 0;
+    while (const auto e = detail::nextXmpElement(text, kCrs, from)) {
+        from = e->begin + 1;
+        if (auto items = listItems(e->body)) {
+            out[std::string(e->name)] = std::move(*items);
+            from = e->end;
         }
-        out[(*it)[1].str()] = std::move(items);
     }
     return out;
 }
@@ -380,13 +402,15 @@ void mapProfile(const std::string& packet, Settings& s, std::vector<std::string>
     if (look == std::string::npos) {
         return;
     }
-    static const std::regex kName(R"re(crs:Name\s*=\s*"([^"]*)")re");
-    std::smatch match;
     const std::string block = packet.substr(look, packet.find("</crs:Look>", look) - look);
-    if (!std::regex_search(block, match, kName)) {
+    auto named = detail::nextXmpAttribute(block, kCrs, 0);
+    while (named && named->name != "Name") {
+        named = detail::nextXmpAttribute(block, kCrs, named->end);
+    }
+    if (!named) {
         return;
     }
-    const std::string name = match[1].str();
+    const std::string name(named->value);
     static const std::set<std::string> standard = {"Adobe Color",     "Adobe Standard", "Adobe Neutral",
                                                    "Adobe Landscape", "Adobe Portrait", "Camera Standard"};
     if (name == "Adobe Monochrome" || name == "Camera Monochrome") {

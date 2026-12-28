@@ -18,6 +18,10 @@ Semantic Versioning (the API may change before 1.0).
 
 ### Fixed
 
+- Large XMP no longer overflows the stack. Removing the location or embedded previews from it, and
+  reading Lightroom presets, ran `std::regex`, which recurses for every character: a photo with a
+  long run of padding or a long property crashed when it was saved with its metadata. They now
+  scan the text in loops.
 - `writableExtensions` lists a format only when it really encodes: libheif can be present with
   no HEVC or AV1 encoder, and those formats were offered and then failed.
 - Found by fuzzing: a curve whose points meet once clamped into 0 to 1 is now dropped, not

@@ -61,6 +61,7 @@ add_library(pfx_core
     src/recipe/document.cpp
     src/recipe/encoding.cpp
     src/recipe/xmp_import.cpp
+    src/recipe/xmp_scan.cpp
     src/ops/registry.cpp
     src/ops/auto.cpp
     src/ops/curve.cpp

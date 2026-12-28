@@ -4,12 +4,12 @@
 // it is rather than guessed at.
 #include "io/compress_internal.h"
 #include "pfx/io.h"
+#include "recipe/xmp_scan.h"
 
 #include <algorithm>
 #include <array>
 #include <cstddef>
 #include <optional>
-#include <regex>
 #include <string>
 #include <string_view>
 
@@ -399,12 +399,9 @@ std::vector<std::uint8_t> exifWithoutThumbnail(std::vector<std::uint8_t> exif)
 
 std::vector<std::uint8_t> xmpWithoutLocation(const std::vector<std::uint8_t>& xmp)
 {
-    std::string text(xmp.begin(), xmp.end());
     // exif:GPS... as attributes (exif:GPSLatitude="...") and as elements, simple or nested.
-    static const std::regex kAttribute(R"(\s+exif:GPS[A-Za-z]*\s*=\s*("[^"]*"|'[^']*'))");
-    static const std::regex kElement(R"(<exif:(GPS[A-Za-z]*)\b[^>]*?(/>|>[\s\S]*?</exif:\1\s*>))");
-    text = std::regex_replace(text, kAttribute, "");
-    text = std::regex_replace(text, kElement, "");
+    const std::string text =
+        detail::withoutXmpProperties(std::string(xmp.begin(), xmp.end()), "exif:", "GPS");
     return {text.begin(), text.end()};
 }
 
@@ -424,8 +421,9 @@ std::vector<std::uint8_t> xmpWithoutExtras(const std::vector<std::uint8_t>& xmp)
 {
     const std::vector<std::uint8_t> located = xmpWithoutLocation(xmp);
     std::string text(located.begin(), located.end());
-    static const std::regex kThumbnails(R"(<(xmp|xap):Thumbnails\b[\s\S]*?</\1:Thumbnails\s*>)");
-    text = std::regex_replace(text, kThumbnails, "");
+    for (const char* const prefix : {"xmp:", "xap:"}) { // xap: what Adobe wrote before xmp:
+        text = withoutXmpProperties(text, prefix, "Thumbnails");
+    }
     return {text.begin(), text.end()};
 }
 
